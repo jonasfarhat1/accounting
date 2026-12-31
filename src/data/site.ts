@@ -1,5 +1,5 @@
 import { pages } from './pages';
-export const signup = '/kontakt/#demo';
+export const signup = '/priser/';
 const links = (...keys: string[]) => keys.map((key) => [pages[key].name, '/' + key + '/']);
 export const services = links('bokforing', 'lon', 'bokslut', 'skatt', 'radgivning');
 export const business = links('starta', 'byt');

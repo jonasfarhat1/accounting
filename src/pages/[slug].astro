@@ -30,24 +30,26 @@ const contact = slug === 'kontakt';
   {contact ? (
     <Message />
   ) : (
-    <Lab
-      label="Checklista"
-      title={name}
-      copy="Bocka av det du redan har gjort. Vi hjälper dig med resten."
-    >
-      <a slot="controls" class="button lime" href={'/kontakt/?amne=' + slug + '#demo'}>
-        Be om offert ↗
-      </a>
-      <div class="panel-head">
-        Din checklista <output>0 av 3</output>
-      </div>
-      {steps.map((step) => (
-        <label class="task">
-          <input type="checkbox" />
-          {step}
-        </label>
-      ))}
-    </Lab>
+    slug !== 'priser' && (
+      <Lab
+        label="Checklista"
+        title={name}
+        copy="Bocka av det du redan har gjort. Vi hjälper dig med resten."
+      >
+        <a slot="controls" class="button lime" href={'/kontakt/?amne=' + slug + '#demo'}>
+          Be om offert ↗
+        </a>
+        <div class="panel-head">
+          Din checklista <output>0 av 3</output>
+        </div>
+        {steps.map((step) => (
+          <label class="task">
+            <input type="checkbox" />
+            {step}
+          </label>
+        ))}
+      </Lab>
+    )
   )}
   <Explore
     items={['bokforing', 'lon', 'bokslut', 'radgivning'].filter((key) => key !== slug).slice(0, 3)}
