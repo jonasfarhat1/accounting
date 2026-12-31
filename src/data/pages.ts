@@ -1,10 +1,10 @@
 export const pages = [
   {
-    slug: 'dooer-ai',
-    label: 'Dooer AI',
+    slug: 'account-ai',
+    label: 'Account AI',
     heading: 'Från kvitto till avstämd månad.',
     intro:
-      'Börja med ett kvitto eller be Dooer AI gå igenom en hel månad. Ni väljer om AI:n ska föreslå eller bokföra.',
+      'Börja med ett kvitto eller be Account AI gå igenom en hel månad. Ni väljer om AI:n ska föreslå eller bokföra.',
     rows: [
       [
         'Läser underlaget',
@@ -38,7 +38,7 @@ export const pages = [
       ],
       [
         'Skicka vidare till bokföringen',
-        'Portalen tar emot PDF, JPG, PNG och HEIC. Kvitton och fakturor går till Fortnox eller Dooer. Kunden ser när filen är skickad.',
+        'Portalen tar emot PDF, JPG, PNG och HEIC. Kvitton och fakturor går till Fortnox eller Account. Kunden ser när filen är skickad.',
       ],
     ],
     next: ['Lägg upp en ny kund', '/onboarding-av-kunder/'],
@@ -82,7 +82,7 @@ export const pages = [
       ],
       [
         'Tydligt vid godkännande',
-        'Dooers namn syns fortfarande när en kund godkänner vissa integrationer eller loggar in med Google eller Microsoft.',
+        'Accounts namn syns fortfarande när en kund godkänner vissa integrationer eller loggar in med Google eller Microsoft.',
       ],
     ],
     next: ['Se kundportalen i dag', '/kundportal/'],
@@ -111,9 +111,9 @@ export const pages = [
   },
   {
     slug: 'byt',
-    label: 'Byt till Dooer',
-    heading: 'Fortsätt i Fortnox eller flytta till Dooer.',
-    intro: 'Dooer AI arbetar i båda programmen. Välj det som passar varje kund.',
+    label: 'Byt till Account',
+    heading: 'Fortsätt i Fortnox eller flytta till Account.',
+    intro: 'Account AI arbetar i båda programmen. Välj det som passar varje kund.',
     rows: [
       [
         'Behåll Fortnox',
@@ -121,7 +121,7 @@ export const pages = [
       ],
       [
         'Läs in en SIE-fil',
-        'Aktiebolag som bokför själva kan läsa in årets verifikationer från ett annat program i Dooer. Spara underlagen från det gamla programmet separat.',
+        'Aktiebolag som bokför själva kan läsa in årets verifikationer från ett annat program i Account. Spara underlagen från det gamla programmet separat.',
       ],
       [
         'Börja vid årsskiftet',
@@ -132,7 +132,7 @@ export const pages = [
   },
   {
     slug: 'om',
-    label: 'Om Dooer',
+    label: 'Om Account',
     heading: 'Mer tid för kunden.',
     intro:
       'Vi bygger verktyg för ekonomer. Målet är att frigöra tid för rådgivning och göra det enklare att driva företag.',
@@ -143,13 +143,13 @@ export const pages = [
       ],
       [
         'Vårt arbetssätt',
-        'I Dooer kan en ekonom följa flera kunders bokföring samtidigt, besvara frågor och granska resultatet.',
+        'I Account kan en ekonom följa flera kunders bokföring samtidigt, besvara frågor och granska resultatet.',
       ],
       [
-        'Dooer AB',
-        'Bolaget har sitt säte i Västerås. Organisationsnummer 559435-6940. Postadress Kivra 559435-6940, 106 31 Stockholm.',
+        'Prova Account',
+        'Testa hur en fråga går från redovisningsbyrån till kunden i vår demo av kundportalen.',
       ],
     ],
-    next: ['Kontakta Dooer', '/kontakt/'],
+    next: ['Kontakta Account', '/kontakt/'],
   },
 ];

@@ -56,7 +56,7 @@ const steps = [
 const faq = [
   [
     'Måste kunderna byta bokföringsprogram?',
-    'Nej. Dooer AI läser och bokför direkt i Fortnox med en integrationslicens per kund. Aktiebolag kan även flytta verifikationer till Dooers bokföringsprogram med en SIE-fil.',
+    'Nej. Account AI läser och bokför direkt i Fortnox med en integrationslicens per kund. Aktiebolag kan även flytta verifikationer till Accounts bokföringsprogram med en SIE-fil.',
   ],
   [
     'När börjar AI:n bokföra?',
@@ -64,7 +64,7 @@ const faq = [
   ],
   [
     'Vem har tillgång till kundernas uppgifter?',
-    'Ni väljer vilka medarbetare som har tillgång till varje kund. AI:n ser aldrig lösenordet till Fortnox. I paketet Byrå har ni egna servrar hos Dooer.',
+    'Ni väljer vilka medarbetare som har tillgång till varje kund. AI:n ser aldrig lösenordet till Fortnox. I paketet Byrå har ni egna servrar hos Account.',
   ],
   [
     'Vad kostar det att börja?',
@@ -79,7 +79,7 @@ const faq = [
 
 <Page
   title="AI för redovisningsbyråer"
-  description="Dooer AI bokför underlag och stämmer av månaden i Fortnox eller Dooer. Ni granskar och godkänner. Prova tio underlag gratis."
+  description="Account AI bokför underlag och stämmer av månaden i Fortnox eller Account. Ni granskar och godkänner. Prova tio underlag gratis."
 >
   <section class="hero">
     <div class="stage">
@@ -94,16 +94,16 @@ const faq = [
           <span>Ni godkänner.</span>
         </h1>
         <p>
-          Dooer AI bokför och stämmer av månaden i Fortnox eller Dooer. För en kund eller flera
+          Account AI bokför och stämmer av månaden i Fortnox eller Account. För en kund eller flera
           samtidigt.
         </p>
         <div class="actions">
           <a class="button lime" href={signup}>
-            Kom igång gratis <ArrowRight size={19} />
+            Prova AI <ArrowRight size={19} />
           </a>
-          <button class="button line" data-movie>
-            <Play fill="currentColor" size={15} /> Se demo
-          </button>
+          <a class="button line" href="#sa-fungerar-det">
+            <Play size={15} fill="currentColor" /> Se demo
+          </a>
         </div>
       </div>
     </div>
@@ -137,15 +137,15 @@ const faq = [
             </button>
           ))}
         </div>
-        <a class="textlink" href="/dooer-ai/">
-          Mer om Dooer AI <ArrowRight size={18} />
+        <a class="textlink" href="/account-ai/">
+          Mer om Account AI <ArrowRight size={18} />
         </a>
       </div>
       <div class="stage-demo" aria-live="polite">
         {steps.map(([, , question, response, ...rows], i) => (
           <div class="chat" hidden={i !== 0}>
             <div class="bar">
-              <Sparkles size={18} /> Dooer AI <small>Exempel</small>
+              <Sparkles size={18} /> Account AI <small>Exempel</small>
             </div>
             <p class="question">{question}</p>
             <p>{response}</p>
@@ -170,7 +170,7 @@ const faq = [
     <div>
       <h2>Vanliga frågor</h2>
       <a href="/kontakt/" class="textlink">
-        Kontakta oss <ArrowRight size={17} />
+        Kontakt <ArrowRight size={17} />
       </a>
     </div>
     <div>

@@ -1,12 +1,12 @@
 @font-face {
-  font-family: Dooer;
-  src: url('/assets/dooer-text-var.woff2') format('woff2');
+  font-family: Account;
+  src: url('/assets/account-text-var.woff2') format('woff2');
   font-weight: 200 900;
   font-display: swap;
 }
 @font-face {
   font-family: Mono;
-  src: url('/assets/dooer-mono-500.woff2') format('woff2');
+  src: url('/assets/account-mono-500.woff2') format('woff2');
   font-display: swap;
 }
 :root {
@@ -26,7 +26,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font:
-    16px/1.5 Dooer,
+    16px/1.5 Account,
     Arial,
     sans-serif;
   letter-spacing: -0.02em;
@@ -978,7 +978,7 @@ footer {
 }
 .foot {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 36px 2%;
   padding: clamp(46px, 6vw, 100px) 0;
 }
@@ -1046,7 +1046,7 @@ footer a:hover {
 }
 @media (max-width: 1180px) {
   .foot {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
@@ -1068,4 +1068,27 @@ footer a:hover {
   .foot a {
     padding: 4px 0;
   }
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+  font-weight: 650;
+  font-size: clamp(23px, 2.4vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.logo i {
+  background: var(--neon);
+  width: 0.21em;
+  height: 0.21em;
+  border-radius: 50%;
+  margin-left: 0.06em;
+}
+footer .wordmark {
+  aspect-ratio: auto;
+}
+.wordmark svg {
+  width: 100%;
+  height: auto;
 }

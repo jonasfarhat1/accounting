@@ -16,7 +16,7 @@ const options = integration
         'Läs in via SIE',
         'Exportera årets verifikationer som SIE-fil.',
         'Spara originalunderlagen separat.',
-        'Läs in filen i Dooers bokföringsprogram för aktiebolag.',
+        'Läs in filen i Accounts bokföringsprogram för aktiebolag.',
       ],
       [
         'Bank',
@@ -46,7 +46,7 @@ const options = integration
         'Importera årets verifikationer',
         'Exportera en SIE-fil från ert gamla program.',
         'Spara kvitton och fakturor separat.',
-        'Läs in filen i Dooer och kontrollera saldona.',
+        'Läs in filen i Account och kontrollera saldona.',
       ],
       [
         'Vi byter vid nytt räkenskapsår',
@@ -69,7 +69,7 @@ const options = integration
   note={
     integration
       ? 'Guiden visar vanliga kopplingar. Inga konton ansluts.'
-      : 'Import till Dooers bokföringsprogram gäller aktiebolag som sköter sin egen bokföring.'
+      : 'Import till Accounts bokföringsprogram gäller aktiebolag som sköter sin egen bokföring.'
   }
 >
   <a slot="controls" href={integration ? '/kontakt/?amne=system' : '/integrationer/'} class="textlink">

@@ -15,7 +15,7 @@ const plans = [
       'Byråkontot och ett företag ingår alltid',
       'De första 10 underlagen gratis, en gång',
       'Fyll på för 10 kr per underlag',
-      'Delade servrar hos Dooer',
+      'Delade servrar hos Account',
     ],
     link: signup,
   },
@@ -29,12 +29,12 @@ const plans = [
       'Egna servrar för medarbetare och kunder',
       'Ett abonnemang för hela byrån',
     ],
-    link: '/kontakt/?plan=dooer-ai',
+    link: '/kontakt/?plan=account-ai',
   },
   {
     name: 'Byrå Enterprise',
     cost: 'På förfrågan',
-    intro: 'Kör Dooer AI i er egen miljö.',
+    intro: 'Kör Account AI i er egen miljö.',
     features: [
       'Allt som ingår i Byrå',
       'Installation på egna servrar eller i ert moln',
@@ -48,7 +48,7 @@ const plans = [
 
 <Page
   title="Priser för byråer"
-  description="Prova Dooer AI med tio fria underlag. Jämför Gratis, Byrå och Byrå Enterprise."
+  description="Prova Account AI med tio fria underlag. Jämför Gratis, Byrå och Byrå Enterprise."
 >
   <Intro
     label="Priser"
@@ -76,7 +76,7 @@ const plans = [
           ))}
         </ul>
         <a class={i === 1 ? 'button lime' : 'button dark'} href={link}>
-          {i ? 'Be om pris' : 'Kom igång gratis'} <ArrowRight size={18} />
+          {i ? 'Be om pris' : 'Prova AI'} <ArrowRight size={18} />
         </a>
       </section>
     ))}
@@ -87,11 +87,11 @@ const plans = [
       Abonnemanget för Byrå har 30 dagars uppsägningstid. Ni kan avsluta en kund i taget eller alla
       samtidigt.
     </p>
-    <a href="https://www.dooer.com/villkor-byraer" class="textlink">
-      Villkor för byråer <ArrowRight size={17} />
+    <a href="#fragor" class="textlink">
+      Frågor om priser <ArrowRight size={17} />
     </a>
   </div>
   <Calculator />
-  <Film chapter={1} />
+  <Film />
   <Questions slug="priser" />
 </Page>

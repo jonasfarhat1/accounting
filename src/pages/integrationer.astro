@@ -8,8 +8,8 @@ import Page from '../layouts/Page.astro';
 const systems = [
   [
     'Bokföring direkt',
-    'Dooer AI läser och bokför direkt i programmet. Fortnox kräver en integrationslicens per kund.',
-    ['Fortnox', 'Dooer'],
+    'Account AI läser och bokför direkt i programmet. Fortnox kräver en integrationslicens per kund.',
+    ['Fortnox', 'Account'],
   ],
   [
     'Import via SIE',
@@ -44,7 +44,7 @@ const systems = [
   ],
   [
     'Underlag och fakturor',
-    'Skicka in filer som AI:n kan läsa. E-post gäller för Dooers bokföringsprogram.',
+    'Skicka in filer som AI:n kan läsa. E-post gäller för Accounts bokföringsprogram.',
     ['Uppladdning', 'Fortnox inkorg', 'E-post'],
   ],
   [
@@ -54,7 +54,7 @@ const systems = [
   ],
   [
     'I webbläsaren',
-    'För vissa system kan Dooer-agenten arbeta i webbläsaren efter att ni loggat in och lämnat över. Ni kan ta över när ni vill.',
+    'För vissa system kan Account-agenten arbeta i webbläsaren efter att ni loggat in och lämnat över. Ni kan ta över när ni vill.',
     ['Affärssystem', 'Lön och HR', 'Kassa', 'E-handel', 'Utlägg och kort'],
   ],
 ] as const;
@@ -62,7 +62,7 @@ const systems = [
 
 <Page
   title="Integrationer"
-  description="Hitta ert bokföringsprogram eller er bank och se hur det fungerar med Dooer AI."
+  description="Hitta ert bokföringsprogram eller er bank och se hur det fungerar med Account AI."
 >
   <Intro
     label="Integrationer"
@@ -105,7 +105,7 @@ const systems = [
     </a>
   </div>
   <Guide integration />
-  <Explore items={['byt', 'dooer-ai', 'kundportal']} />
+  <Explore items={['byt', 'account-ai', 'kundportal']} />
   <Questions slug="integrationer" />
 </Page>
 <script>

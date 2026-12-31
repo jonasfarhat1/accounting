@@ -3,9 +3,9 @@ import Print from './Print.astro';
 import { ArrowUpRight } from '@lucide/astro';
 const { title = 'Mer att utforska.', items } = Astro.props as { title?: string; items: string[] };
 const features: Record<string, [number, string, string]> = {
-  'dooer-ai': [
+  'account-ai': [
     0,
-    'Dooer AI',
+    'Account AI',
     'Prova att granska en verifikation, från det första kvittot till beslutet att bokföra.',
   ],
   kundportal: [1, 'Kundportal', 'Se vad kunden ser när ni ber om ett kvitto eller en förklaring.'],
@@ -21,9 +21,13 @@ const features: Record<string, [number, string, string]> = {
     'Integrationer',
     'Hitta era program och se hur underlagen kommer in i bokföringen.',
   ],
-  om: [6, 'Om Dooer', 'Upptäck hur vi ser på ekonomens roll när AI:n tar hand om det löpande arbetet.'],
+  om: [
+    6,
+    'Om Account',
+    'Upptäck hur vi ser på ekonomens roll när AI:n tar hand om det löpande arbetet.',
+  ],
   priser: [7, 'Priser', 'Jämför paket och se vad det kostar att prova med fler underlag.'],
-  byt: [2, 'Byt till Dooer', 'Ta reda på hur ni kommer igång med eller utan ett programbyte.'],
+  byt: [2, 'Byt till Account', 'Ta reda på hur ni kommer igång med eller utan ett programbyte.'],
   kontakt: [8, 'Kontakt', 'Berätta om byrån så hjälper vi er med nästa steg.'],
 };
 ---

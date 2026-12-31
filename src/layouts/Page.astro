@@ -1,6 +1,6 @@
 ---
-import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Play } from '@lucide/astro';
-import { login, signup, products, agencies, groups } from '../data/site';
+import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
+import { signup, products, agencies, groups } from '../data/site';
 import '../styles/site.css';
 import '../styles/extended.css';
 const { title, description } = Astro.props;
@@ -13,11 +13,11 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="preload" href="/assets/dooer-text-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/account-text-var.woff2" as="font" type="font/woff2" crossorigin />
     {Astro.url.pathname.replace(/\/$/, '') === '/white-label' && (
       <meta name="robots" content="noindex" />
     )}
-    <title>{title} — Dooer</title>
+    <title>{title} — Account</title>
   </head>
   <body>
     <a class="skip" href="#main">
@@ -25,8 +25,8 @@ const { title, description } = Astro.props;
     </a>
     <div class="site-bar">
       <header>
-        <a href="/" class="logo" aria-label="Dooer startsida">
-          <img alt="Dooer" src="/assets/dooer.svg" width="100" height="28" />
+        <a href="/" class="logo" aria-label="Account startsida">
+          Account<i></i>
         </a>
         <nav id="nav" aria-label="Huvudmeny">
           {(
@@ -55,8 +55,8 @@ const { title, description } = Astro.props;
           <a href="/kontakt/">Kontakt</a>
         </nav>
         <div class="actions">
-          <a href={login} class="button dark compact">
-            Logga in <ArrowUpRight size={17} />
+          <a href={signup} class="button dark compact">
+            Prova AI <ArrowUpRight size={17} />
           </a>
           <button class="toggle" aria-controls="nav" aria-label="Meny" aria-expanded="false">
             <Menu />
@@ -77,9 +77,9 @@ const { title, description } = Astro.props;
           ))}
         </svg>
         <h2>Redo för första månaden?</h2>
-        <p>Skapa ett byråkonto och låt AI:n bokföra tio underlag gratis.</p>
+        <p>Se hur Account AI tar fram ett förslag och prova att godkänna det.</p>
         <a class="button dark" href={signup}>
-          Kom igång gratis <ArrowRight size={18} />
+          Prova kontering <ArrowRight size={18} />
         </a>
       </div>
     </main>
@@ -94,55 +94,32 @@ const { title, description } = Astro.props;
           </div>
         ))}
       </div>
-      <div class="fine">
-        <div class="files">
-          {['security.txt', 'humans.txt', 'lawyers.txt', 'llms.txt', 'robots.txt', 'sitemap.xml'].map(
-            (file) => (
-              <a href={'https://www.dooer.com/filer#' + file}>{file}</a>
-            ),
-          )}
-        </div>
-        <div>
-          © {new Date().getFullYear()} Dooer AB · <a href="/om/">559435-6940</a> · Säte Västerås
-        </div>
-        <div class="locales">
-          Sverige <strong>Svenska</strong>{' '}
-          <a href="https://www.dooer.com/se/en" lang="en">
-            English
-          </a>{' '}
-          <a href="https://www.dooer.com/us" lang="en">
-            USA
-          </a>
-        </div>
-      </div>
-      <a class="wordmark" href="/" aria-label="Dooer startsida">
-        <img src="/assets/dooer-footer.svg" alt="" width="114" height="31" />
+      <div class="fine">© {new Date().getFullYear()} Account</div>
+      <a class="wordmark" href="/" aria-label="Account startsida">
+        <svg aria-hidden="true" viewBox="0 0 1000 220">
+          <defs>
+            <linearGradient id="metal" x2="0" y2="1">
+              <stop stop-color="#fff" />
+              <stop offset=".48" stop-color="#878b91" />
+              <stop offset="1" stop-color="#050506" />
+            </linearGradient>
+          </defs>
+          <text
+            x="0"
+            y="214"
+            font-size="274"
+            font-weight="620"
+            letter-spacing="-16"
+            textLength="920"
+            lengthAdjust="spacingAndGlyphs"
+            fill="url(#metal)"
+          >
+            Account
+          </text>
+          <circle cx="966" cy="40" r="31" fill="#d9ff3a" />
+        </svg>
       </a>
     </footer>
-    <dialog aria-label="Se Dooer AI i arbete">
-      <div class="movie-top">
-        <span>
-          <Play size={15} /> Dooer AI i praktiken
-        </span>
-        <button aria-label="Stäng film">
-          <X />
-        </button>
-      </div>
-      <video
-        controls
-        playsinline
-        preload="none"
-        poster="/assets/close-month.film.poster.jpg"
-        src="/assets/close-month.film.720.mp4"
-      ></video>
-      <div class="chapters">
-        {['En kund', 'Tre kunder', 'Tio kunder'].map((label, i) => (
-          <button data-time={[0, 62, 117][i]}>
-            {['0:00', '1:02', '1:57'][i]} · {label}
-          </button>
-        ))}
-      </div>
-    </dialog>
     <script>
       const nav = document.querySelector('nav')!;
       const bar = document.querySelector<HTMLElement>('.site-bar')!;
@@ -188,26 +165,6 @@ const { title, description } = Astro.props;
       document.addEventListener('focusin', (e) => {
         if (!(e.target as Element).closest('header')) menu(false);
       });
-      const dialog = document.querySelector('dialog')!;
-      const video = dialog.querySelector('video')!;
-      document.querySelectorAll('[data-movie]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          dialog.showModal();
-          video.currentTime = Number(btn.getAttribute('data-movie')) || 0;
-          video.play().catch(() => {});
-        }),
-      );
-      dialog.querySelectorAll('button[data-time]').forEach((btn) =>
-        btn.addEventListener('click', () => {
-          video.currentTime = Number(btn.getAttribute('data-time'));
-          video.play().catch(() => {});
-        }),
-      );
-      dialog.querySelector('.movie-top button')!.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
-      });
-      dialog.addEventListener('close', () => video.pause());
     </script>
   </body>
 </html>

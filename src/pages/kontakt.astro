@@ -3,75 +3,31 @@ import Intro from '../components/Intro.astro';
 import Questions from '../components/Questions.astro';
 import Message from '../components/demos/Message.astro';
 import Explore from '../components/Explore.astro';
-import { ArrowUpRight, Copy } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
 ---
 
 <Page
-  title="Kontakta oss"
-  description="Kontakta Dooer om priser, integrationer och hur ni kommer igång med Dooer AI."
+  title="Kontakt"
+  description="Kontakta Account om priser, integrationer och hur ni kommer igång med Account AI."
 >
   <Intro
     label="Kontakt"
     heading="Prata med oss."
     slug="kontakt"
     action="Förbered ett mejl"
-    intro="Vill ni veta vad det kostar, vilka system ni kan koppla eller hur ni kommer igång? Skriv till oss så går vi igenom det tillsammans."
-  >
-    <a class="button line" id="contact" href="https://www.dooer.com/kontakt#h-ct-form">
-      Kontaktformulär <ArrowUpRight size={18} />
-    </a>
-  </Intro>
+    intro="Vill ni veta vad det kostar, vilka system ni kan koppla eller hur ni kommer igång? Förbered era frågor här."
+  />
   <Message />
   <Explore title="Hitta svar direkt." items={['priser', 'integrationer', 'onboarding-av-kunder']} />
-  <div class="contact wrap">
-    <div>
-      <h2>Dooer AB</h2>
-      <p>Org.nr 559435-6940 · Säte i Västerås</p>
-    </div>
-    <div>
-      <h3>Postadress</h3>
-      <p>
-        Kivra 559435-6940
-        <br />
-        106 31 Stockholm
-      </p>
-    </div>
-    <div>
-      <h3>E-post</h3>
-      <div class="actions">
-        <a id="email" class="textlink" href="mailto:hej@dooer.com">
-          hej@dooer.com
-        </a>
-        <button id="copy" aria-label="Kopiera e-postadress">
-          <Copy size={17} />
-        </button>
-      </div>
-      <small role="status"></small>
-    </div>
-  </div>
   <Questions slug="kontakt" />
 </Page>
 <script>
   const plan = new URLSearchParams(location.search).get('plan');
-  if (plan === 'byra-enterprise' || plan === 'dooer-ai') {
+  if (plan === 'byra-enterprise' || plan === 'account-ai') {
     const name = plan === 'byra-enterprise' ? 'Byrå Enterprise' : 'Byrå';
     document.querySelector('#lead')!.textContent =
       'Be om pris för ' +
       name +
-      '. Berätta hur många kunder ni har och vilka system ni använder så återkommer vi med ett förslag.';
-    document.querySelector<HTMLAnchorElement>('#contact')!.href =
-      'https://www.dooer.com/kontakt?plan=' + plan + '#h-ct-form';
-    document.querySelector<HTMLAnchorElement>('#email')!.href =
-      'mailto:hej@dooer.com?subject=' + encodeURIComponent('Prisförfrågan för ' + name);
+      '. Berätta hur många kunder ni har och vilka system ni använder i ert utkast.';
   }
-  document.querySelector('#copy')!.addEventListener('click', async () => {
-    const result = document.querySelector('.contact small')!;
-    try {
-      await navigator.clipboard.writeText('hej@dooer.com');
-      result.textContent = 'E-postadressen har kopierats.';
-    } catch {
-      result.textContent = 'Markera adressen för att kopiera den.';
-    }
-  });
 </script>

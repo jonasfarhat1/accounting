@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Play } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
 import { pages } from '../data/pages';
 import { signup } from '../data/site';
@@ -19,11 +19,11 @@ export function getStaticPaths() {
 }
 const { slug, label, heading, intro, rows, next } = Astro.props;
 const config = {
-  'dooer-ai': { button: 'Prova en kontering', title: 'Så arbetar AI:n.', chapter: 0 },
+  'account-ai': { button: 'Prova en kontering', title: 'Så arbetar AI:n.', chapter: 0 },
   kundportal: {
     button: 'Testa kundvyn',
     title: 'Från inbjudan till underlag.',
-    links: ['onboarding-av-kunder', 'white-label', 'dooer-ai'],
+    links: ['onboarding-av-kunder', 'white-label', 'account-ai'],
   },
   'onboarding-av-kunder': { button: 'Prova import', title: 'När listan är klar.', chapter: 1 },
   'white-label': {
@@ -46,19 +46,19 @@ const contact = ['om', 'white-label', 'arbetssatt'].includes(slug);
 <Page title={label} description={intro}>
   <Intro {label} {heading} {intro} {slug} action={page.button}>
     {page.chapter !== undefined && slug !== 'om' ? (
-      <button class="button line" data-movie={page.chapter === 2 ? 117 : page.chapter === 1 ? 62 : 0}>
-        <Play size={15} fill="currentColor" /> Se film
-      </button>
+      <a class="button line" href="#exempel">
+        Fler exempel
+      </a>
     ) : (
       <a
         class="button line"
         href={slug === 'white-label' ? '/kontakt/?amne=profil#demo' : contact ? '/kontakt/' : signup}
       >
-        {contact ? 'Kontakta oss' : 'Kom igång gratis'}
+        {contact ? 'Kontakt' : 'Prova AI'}
       </a>
     )}
   </Intro>
-  {slug === 'dooer-ai' && <Voucher />}
+  {slug === 'account-ai' && <Voucher />}
   {slug === 'kundportal' && <Portal />}
   {slug === 'onboarding-av-kunder' && <Clients />}
   {slug === 'white-label' && <Brand />}
@@ -83,7 +83,7 @@ const contact = ['om', 'white-label', 'arbetssatt'].includes(slug);
       <Explore items={page.links} />
     </div>
   ) : (
-    <Film chapter={page.chapter} />
+    <Film />
   )}
   <Questions {slug} />
 </Page>

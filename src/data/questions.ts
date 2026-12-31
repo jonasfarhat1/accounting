@@ -1,12 +1,12 @@
 export const questions: Record<string, string[][]> = {
-  'dooer-ai': [
+  'account-ai': [
     [
       'Kan vi se förslaget innan något bokförs?',
       'Ja. Välj att bara få ett förslag i chatten. Ni kan granska konto, moms och belopp innan ni bestämmer om AI:n ska bokföra.',
     ],
     [
       'Hur vet AI:n vilken regel som gäller?',
-      'Den kontrollerar bland annat kundens momsregistrering på underlagets datum och hämtar regler från myndigheter och Dooers regelsamling. Ni kan se källan.',
+      'Den kontrollerar bland annat kundens momsregistrering på underlagets datum och hämtar regler från myndigheter och Accounts regelsamling. Ni kan se källan.',
     ],
     [
       'Vad händer om ett underlag saknas?',
@@ -39,7 +39,7 @@ export const questions: Record<string, string[][]> = {
     ['Vem får lägga till en kund?', 'Byråns administratörer och chefer kan lägga upp kunder.'],
     [
       'Hur lång tid tar det?',
-      'Ett kundkonto tar normalt 10–15 minuter enligt Dooers beskrivning. Importerar ni en lista läggs ett företag upp i taget.',
+      'Ett kundkonto tar normalt 10–15 minuter enligt Accounts beskrivning. Importerar ni en lista läggs ett företag upp i taget.',
     ],
     [
       'Måste vi koppla allt direkt?',
@@ -53,7 +53,7 @@ export const questions: Record<string, string[][]> = {
   'white-label': [
     [
       'När kan vi börja?',
-      'White label är en kommande funktion. Förhandsvisningen här visar hur er profil skulle kunna se ut. Kontakta oss om ni vill veta mer om lanseringen.',
+      'White label är en kommande funktion. Förhandsvisningen här visar hur er profil skulle kunna se ut. Kontakt om ni vill veta mer om lanseringen.',
     ],
     [
       'Vad kostar white label?',
@@ -107,19 +107,19 @@ export const questions: Record<string, string[][]> = {
   om: [
     [
       'Vilka bygger ni för?',
-      'Dooer AI är utvecklat för redovisningsbyråer som vill arbeta med flera företags bokföring samtidigt. Företag som sköter sin ekonomi själva kan använda våra gratisprogram.',
+      'Account AI är utvecklat för redovisningsbyråer som vill arbeta med flera företags bokföring samtidigt.',
     ],
     [
-      'Var har Dooer sitt säte?',
-      'Dooer AB har sitt säte i Västerås. Vårt organisationsnummer är 559435-6940.',
+      'Kan vi testa utan kunduppgifter?',
+      'Ja. Alla demonstrationer använder fiktiva företag och underlag.',
     ],
     [
       'Hur hanterar ni kunduppgifter?',
-      'Byrån styr vilka medarbetare som har tillgång till respektive kund. I sidfoten hittar ni integritetspolicyn och personuppgiftsbiträdesavtalet under Dataskydd.',
+      'Byrån styr vilka medarbetare som har tillgång till respektive kund.',
     ],
     [
-      'Hur kommer vi i kontakt med er?',
-      'Mejla hej@dooer.com eller öppna kontaktformuläret. Berätta gärna vilka program ni använder.',
+      'Hur förbereder vi en förfrågan?',
+      'På kontaktsidan kan ni skapa och kopiera ett utkast med uppgifter om byrån.',
     ],
   ],
   priser: [
@@ -164,16 +164,16 @@ export const questions: Record<string, string[][]> = {
       'Ange ungefär hur många kunder ni vill börja med, vilka program ni använder och om ni vill ha egen drift. Inga kundnamn eller bokföringsfiler behövs.',
     ],
     [
-      'Kan ni ringa upp oss?',
-      'Ja. Lämna telefonnummer i kontaktformuläret och skriv att ni gärna vill bli uppringda.',
+      'Skickas meddelandet automatiskt?',
+      'Nej, texten stannar i webbläsaren. Kopiera den för att använda den i ett mejl.',
     ],
     [
       'Kan vi börja utan att boka ett möte?',
       'Ja. Skapa ett kostnadsfritt byråkonto för ett företag. De första tio underlagen ingår en gång.',
     ],
     [
-      'Var får vi hjälp med ett befintligt konto?',
-      'Börja i kunskapsbasen. Om ni behöver mer hjälp kan ni skriva till hej@dooer.com. Beskriv vad som hände utan att skicka lösenord eller känsliga kunduppgifter.',
+      'Vad ska vi ange vid ett supportärende?',
+      'Beskriv vad som hände och vilka steg ni tog. Undvik lösenord och känsliga kunduppgifter.',
     ],
   ],
 };
