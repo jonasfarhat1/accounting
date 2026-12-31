@@ -1,0 +1,42 @@
+---
+import { getImage } from 'astro:assets';
+import hands from '../assets/hands.png';
+const texture = await getImage({ src: hands, width: 492, format: 'webp', quality: 95 });
+---
+
+<div id="hands" data-texture={texture.src} aria-hidden="true">
+  <canvas></canvas>
+  <canvas></canvas>
+</div>
+<script>
+  // Sample the hand relief on a regular printer's screen. Keep dot edges
+  // crisp on retina displays while the two halves move independently.
+  const source = new Image();
+  source.onload = () => {
+    const sample = document.createElement('canvas');
+    const size = 164;
+    sample.width = size;
+    sample.height = 110;
+    const ctx = sample.getContext('2d')!;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, 0, 0, size, 110);
+    const pixels = ctx.getImageData(0, 0, size, 110).data;
+    document.querySelectorAll<HTMLCanvasElement>('#hands canvas').forEach((canvas, index) => {
+      const unit = 20;
+      canvas.width = (size / 2) * unit;
+      canvas.height = 110 * unit;
+      const paint = canvas.getContext('2d')!;
+      paint.fillStyle = '#11120f';
+      for (let y = 0; y < 110; y++)
+        for (let x = 0; x < size / 2; x++) {
+          const darkness = 1 - pixels[4 * (y * size + x + (index * size) / 2)] / 255;
+          if (darkness < 0.038) continue;
+          const radius = unit * Math.min(0.495, 0.56 * Math.pow(darkness, 0.67));
+          paint.beginPath();
+          paint.arc((x + 0.5) * unit, (y + 0.5) * unit, radius, 0, 2 * Math.PI);
+          paint.fill();
+        }
+    });
+  };
+  source.src = document.querySelector<HTMLElement>('#hands')!.dataset.texture!;
+</script>

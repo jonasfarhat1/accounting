@@ -1,0 +1,44 @@
+---
+import { ArrowRight, Play } from '@lucide/astro';
+import Page from '../layouts/Page.astro';
+import { pages } from '../data/pages';
+import { signup } from '../data/site';
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { slug: page.slug }, props: page }));
+}
+const { label, heading, intro, rows, next, slug } = Astro.props;
+const contact = ['om', 'white-label', 'arbetssatt'].includes(slug);
+---
+
+<Page title={label} description={intro}>
+  <div class="inner wrap">
+    <div class="eyebrow">
+      <i></i>
+      {label}
+    </div>
+    <h1>{heading}</h1>
+    <p>{intro}</p>
+    <div class="actions">
+      <a href={contact ? '/kontakt/' : signup} class="button lime">
+        {contact ? 'Kontakta oss' : 'Kom igång gratis'} <ArrowRight size={18} />
+      </a>
+      {slug === 'dooer-ai' && (
+        <button class="button line" data-movie>
+          <Play fill="currentColor" size={15} /> Se demo
+        </button>
+      )}
+    </div>
+  </div>
+  <div class="wrap entries">
+    {rows.map(([name, copy], i) => (
+      <section>
+        <small>0{i + 1}</small>
+        <h2>{name}</h2>
+        <p>{copy}</p>
+      </section>
+    ))}
+    <a class="textlink" href={next[1]}>
+      {next[0]} <ArrowRight size={18} />
+    </a>
+  </div>
+</Page>

@@ -1,0 +1,114 @@
+---
+import { Search, ArrowRight } from '@lucide/astro';
+import Page from '../layouts/Page.astro';
+const systems = [
+  [
+    'Bokföring direkt',
+    'Dooer AI läser och bokför direkt i programmet. Fortnox kräver en integrationslicens per kund.',
+    ['Fortnox', 'Dooer'],
+  ],
+  [
+    'Import via SIE',
+    'Aktiebolag kan importera verifikationer från program som exporterar SIE. Underlagen sparar ni separat.',
+    ['Visma Administration', 'Hogia', 'Björn Lundén', 'Bokio', 'Övriga SIE-program'],
+  ],
+  [
+    'Bank via Open Payments',
+    'Efter firmatecknarens godkännande läses konton och transaktioner via Open Payments. Det går också att använda bankfiler.',
+    [
+      'Swedbank & Sparbankerna',
+      'SEB',
+      'Handelsbanken',
+      'Nordea',
+      'Länsförsäkringar',
+      'Danske Bank',
+      'Sparbanken Syd',
+      'Skandia',
+      'Ålandsbanken',
+      'DNB',
+      'Ekobanken',
+      'Lunar',
+      'Northmill',
+      'Resurs Bank',
+      'Revolut',
+    ],
+  ],
+  [
+    'Myndigheter',
+    'Bolagsuppgifter hämtas ur registret. Ni lämnar själva in deklarationerna.',
+    ['Bolagsverket'],
+  ],
+  [
+    'Underlag och fakturor',
+    'Skicka in filer som AI:n kan läsa. E-post gäller för Dooers bokföringsprogram.',
+    ['Uppladdning', 'Fortnox inkorg', 'E-post'],
+  ],
+  [
+    'Försäljning och betalningar',
+    'Ladda upp underlag för försäljning, utbetalningar och avgifter från exempelvis följande tjänster.',
+    ['Stripe', 'Shopify', 'WooCommerce', 'Klarna', 'Zettle'],
+  ],
+  [
+    'I webbläsaren',
+    'För vissa system kan Dooer-agenten arbeta i webbläsaren efter att ni loggat in och lämnat över. Ni kan ta över när ni vill.',
+    ['Affärssystem', 'Lön och HR', 'Kassa', 'E-handel', 'Utlägg och kort'],
+  ],
+] as const;
+---
+
+<Page
+  title="Integrationer"
+  description="Hitta ert bokföringsprogram eller er bank och se hur det fungerar med Dooer AI."
+>
+  <div class="inner wrap">
+    <div class="eyebrow">
+      <i></i> Integrationer
+    </div>
+    <h1>Hitta ert system.</h1>
+    <p>Se var AI:n bokför direkt, vilka banker ni kan koppla och när ni behöver en fil.</p>
+    <label class="search">
+      <Search size={20} />
+      <input aria-label="Sök system" type="search" placeholder="Sök program, bank eller tjänst" />
+    </label>
+  </div>
+  <div class="wrap entries directory">
+    {systems.map(([name, copy, items]) => (
+      <section>
+        <div>
+          <h2>{name}</h2>
+          <p>{copy}</p>
+        </div>
+        <div class="systems">
+          {items.map((item) => (
+            <span>{item}</span>
+          ))}
+        </div>
+      </section>
+    ))}
+    <p id="empty" role="status" hidden>
+      Inga träffar. Prova en annan sökning eller fråga oss om ert system.
+    </p>
+    <a href="/kontakt/" class="textlink">
+      Fråga om en integration <ArrowRight size={17} />
+    </a>
+  </div>
+</Page>
+<script>
+  const search = document.querySelector('input')!;
+  const groups = document.querySelectorAll('.directory section');
+  search.addEventListener('input', () => {
+    const q = search.value.toLowerCase().trim();
+    let matches = 0;
+    groups.forEach((group) => {
+      const titleMatch = group.querySelector('h2')!.textContent.toLowerCase().includes(q);
+      const items = group.querySelectorAll('span');
+      items.forEach(
+        (item) => (item.hidden = !titleMatch && !item.textContent.toLowerCase().includes(q)),
+      );
+      const found = Array.from(items).some((item) => !item.hidden);
+      group.toggleAttribute('hidden', !found);
+      if (found) matches++;
+    });
+    document.querySelector('#empty')!.toggleAttribute('hidden', matches > 0);
+  });
+</script>

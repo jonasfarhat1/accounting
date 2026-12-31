@@ -1,0 +1,26 @@
+{
+  "name": "accounting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write src astro.config.mjs tsconfig.json package.json"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.98.0",
+    "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "@astrojs/language-server": "2.16.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@emmetio/css-parser": "0.4.1"
+  }
+}

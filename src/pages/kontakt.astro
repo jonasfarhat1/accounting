@@ -1,0 +1,61 @@
+---
+import { Mail, ArrowUpRight, Copy } from '@lucide/astro';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Kontakta oss"
+  description="Kontakta Dooer om priser, integrationer och hur ni kommer igång med Dooer AI."
+>
+  <div class="inner wrap">
+    <div class="eyebrow">
+      <i></i> Kontakt
+    </div>
+    <h1>Prata med oss.</h1>
+    <p id="lead">
+      Vill ni veta vad det kostar, vilka system ni kan koppla eller hur ni kommer igång? Skriv till oss
+      så går vi igenom det tillsammans.
+    </p>
+    <div class="actions">
+      <a class="button lime" id="contact" href="https://www.dooer.com/kontakt#h-ct-form">
+        Öppna kontaktformulär <ArrowUpRight size={18} />
+      </a>
+    </div>
+  </div>
+  <div class="contact wrap">
+    <Mail size={28} />
+    <h2>Föredrar ni mejl?</h2>
+    <div class="actions">
+      <a id="email" class="textlink" href="mailto:hej@dooer.com">
+        hej@dooer.com
+      </a>
+      <button id="copy" aria-label="Kopiera e-postadress">
+        <Copy size={17} />
+      </button>
+    </div>
+    <small role="status"></small>
+  </div>
+</Page>
+<script>
+  const plan = new URLSearchParams(location.search).get('plan');
+  if (plan === 'byra-enterprise' || plan === 'dooer-ai') {
+    const name = plan === 'byra-enterprise' ? 'Byrå Enterprise' : 'Byrå';
+    document.querySelector('#lead')!.textContent =
+      'Be om pris för ' +
+      name +
+      '. Berätta hur många kunder ni har och vilka system ni använder så återkommer vi med ett förslag.';
+    document.querySelector<HTMLAnchorElement>('#contact')!.href =
+      'https://www.dooer.com/kontakt?plan=' + plan + '#h-ct-form';
+    document.querySelector<HTMLAnchorElement>('#email')!.href =
+      'mailto:hej@dooer.com?subject=' + encodeURIComponent('Prisförfrågan för ' + name);
+  }
+  document.querySelector('#copy')!.addEventListener('click', async () => {
+    const result = document.querySelector('.contact small')!;
+    try {
+      await navigator.clipboard.writeText('hej@dooer.com');
+      result.textContent = 'E-postadressen har kopierats.';
+    } catch {
+      result.textContent = 'Markera adressen för att kopiera den.';
+    }
+  });
+</script>

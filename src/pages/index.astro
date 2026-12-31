@@ -1,0 +1,192 @@
+---
+import Page from '../layouts/Page.astro';
+import Hands from '../components/Hands.astro';
+import { ArrowRight, Play, Plus, Check, Sparkles } from '@lucide/astro';
+import { signup } from '../data/site';
+const logos = [
+  ['Fortnox', 122],
+  ['Swedbank', 132],
+  ['VISMA', 83],
+  ['SEB', 57],
+  ['Handelsbanken', 150],
+  ['Bokio', 82],
+  ['Nordea', 103],
+] as const;
+const steps = [
+  [
+    'Välj kunder',
+    'Be AI:n bokföra månaden för en kund, några stycken eller hela byrån.',
+    'Bokför mars för de här kunderna.',
+    'Jag börjar med de äldsta underlagen.',
+    'Lind Studio AB',
+    '12 underlag',
+    'Ek & Co AB',
+    '24 underlag',
+    'Norr Form AB',
+    '18 underlag',
+  ],
+  [
+    'Besvara frågor',
+    'När ett underlag saknar information får ni en fråga med ett förslag. Svaret sparas för just den kunden.',
+    'Vad är det som saknas?',
+    'Lind Studio har köpt en skärm. Betalades den med företagskortet?',
+    'Underlag',
+    'Kvitto 102',
+    'Belopp',
+    '3 490 kr',
+    'Förslag',
+    'Företagskort',
+  ],
+  [
+    'Stäm av',
+    'AI:n jämför bokföringen med banken och visar vad som återstår. Ni granskar resultatet och avgör när månaden är klar.',
+    'Stäm av mars för Lind Studio.',
+    'Banken och bokföringen stämmer överens. Här är resultatet.',
+    'Bokfört saldo',
+    '142 580 kr',
+    'Bankens saldo',
+    '142 580 kr',
+    'Differens',
+    '0 kr',
+  ],
+];
+const faq = [
+  [
+    'Måste kunderna byta bokföringsprogram?',
+    'Nej. Dooer AI läser och bokför direkt i Fortnox med en integrationslicens per kund. Aktiebolag kan även flytta verifikationer till Dooers bokföringsprogram med en SIE-fil.',
+  ],
+  [
+    'När börjar AI:n bokföra?',
+    'När ni ber den i chatten. Ni väljer om den ska bokföra eller bara ta fram förslag. Om uppgifter saknas frågar den er.',
+  ],
+  [
+    'Vem har tillgång till kundernas uppgifter?',
+    'Ni väljer vilka medarbetare som har tillgång till varje kund. AI:n ser aldrig lösenordet till Fortnox. I paketet Byrå har ni egna servrar hos Dooer.',
+  ],
+  [
+    'Vad kostar det att börja?',
+    'Byråkontot och ett företag är gratis. De första tio underlagen ingår en gång. Därefter kostar påfyllning 10 kr per underlag. För fler kunder erbjuder vi ett fast pris per kund och månad.',
+  ],
+  [
+    'Hur kommer vi igång?',
+    'Skapa ett konto och välj en kund att börja med. Koppla Fortnox och be AI:n bokföra i chatten. Ni kan lägga till banken och Skatteverket senare.',
+  ],
+];
+---
+
+<Page
+  title="AI för redovisningsbyråer"
+  description="Dooer AI bokför underlag och stämmer av månaden i Fortnox eller Dooer. Ni granskar och godkänner. Prova tio underlag gratis."
+>
+  <section class="hero">
+    <div class="stage">
+      <Hands />
+      <div class="pitch">
+        <div class="eyebrow">
+          <i></i> AI för redovisningsbyråer
+        </div>
+        <h1>
+          AI:n bokför.
+          <br />
+          <span>Ni godkänner.</span>
+        </h1>
+        <p>
+          Dooer AI bokför och stämmer av månaden i Fortnox eller Dooer. För en kund eller flera
+          samtidigt.
+        </p>
+        <div class="actions">
+          <a class="button lime" href={signup}>
+            Kom igång gratis <ArrowRight size={19} />
+          </a>
+          <button class="button line" data-movie>
+            <Play fill="currentColor" size={15} /> Se demo
+          </button>
+        </div>
+      </div>
+    </div>
+    <a class="partners" href="/integrationer/">
+      <span>Fungerar med era system</span>
+      <div>
+        {logos.map(([name, w]) => (
+          <img src={'/logos/' + name.toLowerCase() + '.svg'} alt={name} width={w} style={'--w:' + w} />
+        ))}
+      </div>
+    </a>
+  </section>
+  <section class="workflow section" id="sa-fungerar-det">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">
+          <i></i> Så fungerar det
+        </div>
+        <h2>
+          En hel månad
+          <br />i en chatt.
+        </h2>
+        <div class="steps">
+          {steps.map(([name, copy], i) => (
+            <button aria-pressed={i === 0} data-step={i}>
+              <span>0{i + 1}</span>
+              <div>
+                <h3>{name}</h3>
+                <p>{copy}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+        <a class="textlink" href="/dooer-ai/">
+          Mer om Dooer AI <ArrowRight size={18} />
+        </a>
+      </div>
+      <div class="stage-demo" aria-live="polite">
+        {steps.map(([, , question, response, ...rows], i) => (
+          <div class="chat" hidden={i !== 0}>
+            <div class="bar">
+              <Sparkles size={18} /> Dooer AI <small>Exempel</small>
+            </div>
+            <p class="question">{question}</p>
+            <p>{response}</p>
+            <div class="rows">
+              {[0, 2, 4].map((n) => (
+                <div>
+                  <Check size={16} />
+                  {rows[n]}
+                  <span>{rows[n + 1]}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section wrap faq" id="fragor">
+    <div>
+      <h2>Vanliga frågor</h2>
+      <a href="/kontakt/" class="textlink">
+        Kontakta oss <ArrowRight size={17} />
+      </a>
+    </div>
+    <div>
+      {faq.map(([question, answer]) => (
+        <details>
+          <summary>
+            {question}
+            <Plus size={21} />
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Page>
+<script>
+  const buttons = document.querySelectorAll('[data-step]');
+  const chats = document.querySelectorAll<HTMLElement>('.chat');
+  buttons.forEach((button, index) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((el, i) => el.setAttribute('aria-pressed', String(index === i)));
+      chats.forEach((el, i) => (el.hidden = index !== i));
+    }),
+  );
+</script>
