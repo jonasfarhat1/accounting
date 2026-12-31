@@ -165,8 +165,7 @@ export const pages: Record<string, Entry> = {
     name: 'Priser',
     tile: 7,
     heading: 'Vad kostar hjälpen?',
-    intro:
-      'Vi lämnar offert utifrån mängden underlag, antalet löner och hur mycket du vill göra själv. Du ser vilka uppgifter vi tar hand om innan du bestämmer dig.',
+    intro: 'Se månadspriset för redovisning utifrån företagets årsomsättning. Från 1 199 kr per månad.',
     steps: [
       'Uppskatta antalet kvitton och fakturor per månad',
       'Räkna hur många som får lön',

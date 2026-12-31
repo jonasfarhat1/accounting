@@ -1,4 +1,5 @@
 ---
+import Prices from '../components/Prices.astro';
 import Page from '../layouts/Page.astro';
 import Intro from '../components/Intro.astro';
 import Lab from '../components/Lab.astro';
@@ -15,13 +16,17 @@ const contact = slug === 'kontakt';
 ---
 
 <Page title={name} description={intro}>
-  <Intro
-    label={name}
-    heading={heading}
-    intro={intro}
-    slug={slug}
-    action={contact ? 'Förbered mejl' : 'Se checklistan'}
-  />
+  {slug === 'priser' ? (
+    <Prices />
+  ) : (
+    <Intro
+      label={name}
+      heading={heading}
+      intro={intro}
+      slug={slug}
+      action={contact ? 'Förbered mejl' : 'Se checklistan'}
+    />
+  )}
   {contact ? (
     <Message />
   ) : (

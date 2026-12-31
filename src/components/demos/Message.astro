@@ -41,6 +41,7 @@ import { Send, Copy } from '@lucide/astro';
   </div>
 </Lab>
 <script>
+  import { tiers } from '../../data/prices';
   const topic = document.querySelector<HTMLSelectElement>('#topic')!;
   const message = document.querySelector<HTMLTextAreaElement>('#message')!;
   const status = document.querySelector('.compose small')!;
@@ -56,6 +57,12 @@ import { Send, Copy } from '@lucide/astro';
         '\nFöretagsform: \nVerksamhet: \nJag behöver hjälp med: ',
   );
   topic.value = params.get('amne') || 'priser';
+  const tier = tiers.find((t) => t.id === params.get('niva'));
+  if (tier && topic.value === 'priser') {
+    const price =
+      tier.id === 'plus' ? '' : ' (' + (tier.estimate ? 'prisförslag ' : '') + tier.price + '/månad)';
+    messages[topic.selectedIndex] += '\nÅrsomsättning: ' + tier.range + price;
+  }
   if (topic.selectedIndex < 0) topic.selectedIndex = 0;
   const update = () => {
     mail.href =
