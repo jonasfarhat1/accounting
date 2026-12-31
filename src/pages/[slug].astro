@@ -1,89 +1,85 @@
 ---
-import { ArrowRight } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
-import { pages } from '../data/pages';
-import { signup } from '../data/site';
 import Intro from '../components/Intro.astro';
-import Film from '../components/Film.astro';
+import Lab from '../components/Lab.astro';
+import Message from '../components/demos/Message.astro';
 import Questions from '../components/Questions.astro';
 import Explore from '../components/Explore.astro';
-import Voucher from '../components/demos/Voucher.astro';
-import Portal from '../components/demos/Portal.astro';
-import Clients from '../components/demos/Clients.astro';
-import Brand from '../components/demos/Brand.astro';
-import Calculator from '../components/demos/Calculator.astro';
-import Guide from '../components/demos/Guide.astro';
-import Judgment from '../components/demos/Judgment.astro';
+import { pages } from '../data/pages';
 export function getStaticPaths() {
-  return pages.map((page) => ({ params: { slug: page.slug }, props: page }));
+  return Object.keys(pages).map((slug) => ({ params: { slug } }));
 }
-const { slug, label, heading, intro, rows, next } = Astro.props;
-const config = {
-  'account-ai': { button: 'Prova en kontering', title: 'Så arbetar AI:n.', chapter: 0 },
-  kundportal: {
-    button: 'Testa kundvyn',
-    title: 'Från inbjudan till underlag.',
-    links: ['onboarding-av-kunder', 'white-label', 'account-ai'],
-  },
-  'onboarding-av-kunder': { button: 'Prova import', title: 'När listan är klar.', chapter: 1 },
-  'white-label': {
-    button: 'Testa er profil',
-    title: 'Det här kan ni anpassa.',
-    links: ['kundportal', 'onboarding-av-kunder', 'priser'],
-  },
-  arbetssatt: { button: 'Räkna på er vecka', title: 'En arbetsdag med AI.', chapter: 2 },
-  byt: {
-    button: 'Hitta er väg',
-    title: 'Tre sätt att börja.',
-    links: ['integrationer', 'onboarding-av-kunder', 'priser'],
-  },
-  om: { button: 'Se ett exempel', title: 'Så tänker vi.', chapter: 0 },
-} as Record<string, { button: string; title: string; links?: string[]; chapter?: number }>;
-const page = config[slug];
-const contact = ['om', 'white-label', 'arbetssatt'].includes(slug);
+const { slug } = Astro.params;
+const { name, heading, intro, steps } = pages[slug];
+const contact = slug === 'kontakt';
 ---
 
-<Page title={label} description={intro}>
-  <Intro {label} {heading} {intro} {slug} action={page.button}>
-    {page.chapter !== undefined && slug !== 'om' ? (
-      <a class="button line" href="#exempel">
-        Fler exempel
-      </a>
-    ) : (
-      <a
-        class="button line"
-        href={slug === 'white-label' ? '/kontakt/?amne=profil#demo' : contact ? '/kontakt/' : signup}
-      >
-        {contact ? 'Kontakt' : 'Prova AI'}
-      </a>
-    )}
-  </Intro>
-  {slug === 'account-ai' && <Voucher />}
-  {slug === 'kundportal' && <Portal />}
-  {slug === 'onboarding-av-kunder' && <Clients />}
-  {slug === 'white-label' && <Brand />}
-  {slug === 'arbetssatt' && <Calculator time />}
-  {slug === 'byt' && <Guide />}
-  {slug === 'om' && <Judgment />}
-  <div class="wrap entries editorial">
-    <h2>{page.title}</h2>
-    {rows.map(([name, copy], i) => (
-      <section>
-        <small>0{i + 1}</small>
-        <h3>{name}</h3>
-        <p>{copy}</p>
-      </section>
-    ))}
-    <a class="textlink" href={next[1]}>
-      {next[0]} <ArrowRight size={18} />
-    </a>
-  </div>
-  {page.links ? (
-    <div class="soft">
-      <Explore items={page.links} />
-    </div>
+<Page title={name} description={intro}>
+  <Intro
+    label={name}
+    heading={heading}
+    intro={intro}
+    slug={slug}
+    action={contact ? 'Förbered mejl' : 'Se checklistan'}
+  />
+  {contact ? (
+    <Message />
   ) : (
-    <Film />
+    <Lab
+      label="Checklista"
+      title={name}
+      copy="Bocka av det du redan har gjort. Vi hjälper dig med resten."
+    >
+      <a slot="controls" class="button lime" href={'/kontakt/?amne=' + slug + '#demo'}>
+        Be om offert ↗
+      </a>
+      <div class="panel-head">
+        Din checklista <output>0 av 3</output>
+      </div>
+      {steps.map((step) => (
+        <label class="task">
+          <input type="checkbox" />
+          {step}
+        </label>
+      ))}
+    </Lab>
   )}
-  <Questions {slug} />
+  <Explore
+    items={['bokforing', 'lon', 'bokslut', 'radgivning'].filter((key) => key !== slug).slice(0, 3)}
+    title="Fler tjänster"
+  />
+  <Questions slug={slug} />
 </Page>
+<style>
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+  }
+  .task input {
+    width: 20px;
+    height: 20px;
+    accent-color: #222;
+    flex: none;
+  }
+  .task:has(:checked) {
+    text-decoration: line-through;
+    color: #666;
+  }
+  output {
+    margin-left: auto;
+  }
+</style>
+<script>
+  const boxes = document.querySelectorAll<HTMLInputElement>('.task input');
+  boxes.forEach(
+    (box) =>
+      (box.onchange = () => {
+        document.querySelector('output')!.textContent =
+          document.querySelectorAll('.task input:checked').length + ' av ' + boxes.length;
+      }),
+  );
+</script>

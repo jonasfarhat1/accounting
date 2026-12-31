@@ -1,19 +1,8 @@
 ---
 import Print from './Print.astro';
 import { ArrowDownRight } from '@lucide/astro';
-const { label, heading, intro, slug, action = 'Prova demo', anchor = '#demo' } = Astro.props;
-const tiles: Record<string, number> = {
-  'account-ai': 0,
-  kundportal: 1,
-  'onboarding-av-kunder': 2,
-  'white-label': 3,
-  arbetssatt: 4,
-  integrationer: 5,
-  om: 6,
-  priser: 7,
-  kontakt: 8,
-  byt: 2,
-};
+const { label, heading, intro, slug, action = 'Se checklistan', anchor = '#demo' } = Astro.props;
+import { pages } from '../data/pages';
 ---
 
 <section class="intro wrap" data-page={slug}>
@@ -35,6 +24,6 @@ const tiles: Record<string, number> = {
     </div>
   </div>
   <div class="object">
-    <Print tile={tiles[slug]} />
+    <Print tile={pages[slug].tile} />
   </div>
 </section>

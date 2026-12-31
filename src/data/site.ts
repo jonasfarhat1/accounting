@@ -1,21 +1,10 @@
-export const signup = '/account-ai/#demo';
-export const products = [
-  ['Account AI', '/account-ai/'],
-  ['Kundportal', '/kundportal/'],
-  ['Onboarding av kunder', '/onboarding-av-kunder/'],
-  ['White label', '/white-label/'],
-];
-export const agencies = [
-  ['Arbetssätt', '/arbetssatt/'],
-  ['Byt till Account', '/byt/'],
-  ['Om Account', '/om/'],
-  ['Vanliga frågor', '/#fragor'],
-];
+import { pages } from './pages';
+export const signup = '/kontakt/#demo';
+const links = (...keys: string[]) => keys.map((key) => [pages[key].name, '/' + key + '/']);
+export const services = links('bokforing', 'lon', 'bokslut', 'skatt', 'radgivning');
+export const business = links('starta', 'byt');
 export const groups = [
-  ['Produkter', [...products, ['Integrationer', '/integrationer/']]],
-  [
-    'För byråer',
-    [agencies[0], agencies[1], ['Priser och paket', '/priser/'], ['Produktdemo', '/#sa-fungerar-det']],
-  ],
-  ['Account', [agencies[2], ['Kontakt', '/kontakt/'], agencies[3]]],
+  ['Tjänster', services],
+  ['För företagare', [...business, ...links('priser')]],
+  ['Account', [...links('om', 'kontakt'), ['Vanliga frågor', '/#fragor']]],
 ] as const;

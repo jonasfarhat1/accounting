@@ -1,7 +1,7 @@
 ---
 import Print from '../components/Print.astro';
 import { ArrowUp, ArrowUpRight, ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
-import { signup, products, agencies, groups } from '../data/site';
+import { signup, services, business, groups } from '../data/site';
 import '../styles/site.css';
 import '../styles/extended.css';
 const { title, description } = Astro.props;
@@ -15,9 +15,6 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" />
     <link rel="preload" href="/assets/account-text-var.woff2" as="font" type="font/woff2" crossorigin />
-    {Astro.url.pathname.replace(/\/$/, '') === '/white-label' && (
-      <meta name="robots" content="noindex" />
-    )}
     <title>{title} — Account</title>
   </head>
   <body id="top">
@@ -32,8 +29,8 @@ const { title, description } = Astro.props;
         <nav id="nav" aria-label="Huvudmeny">
           {(
             [
-              ['Produkter', products],
-              ['För byråer', agencies],
+              ['Tjänster', services],
+              ['För företagare', business],
             ] as const
           ).map(([label, links]) => (
             <details class="drop" name="nav">
@@ -43,21 +40,18 @@ const { title, description } = Astro.props;
               </summary>
               <div>
                 {links.map(([name, url]) => (
-                  <a href={url}>
-                    {name}
-                    {name === 'White label' && <small>Snart</small>}
-                  </a>
+                  <a href={url}>{name}</a>
                 ))}
               </div>
             </details>
           ))}
-          <a href="/integrationer/">Integrationer</a>
+          <a href="/om/">Om oss</a>
           <a href="/priser/">Priser</a>
           <a href="/kontakt/">Kontakt</a>
         </nav>
         <div class="actions">
           <a href={signup} class="button dark compact">
-            Prova AI <ArrowUpRight size={17} />
+            Be om offert <ArrowUpRight size={17} />
           </a>
           <button class="toggle" aria-controls="nav" aria-label="Meny" aria-expanded="false">
             <Menu />
@@ -73,14 +67,14 @@ const { title, description } = Astro.props;
       <div class="foot wrap">
         <div class="invitation">
           <Print tile={0} small />
-          <h2>Prova Account AI.</h2>
+          <h2>Prata med oss.</h2>
           <p>
-            Från kvitto till kontering.
+            Berätta om ditt företag.
             <br />
-            Testa med ett exempel.
+            Vi tar fram en offert.
           </p>
           <a class="button lime compact" href={signup}>
-            Starta demo <ArrowRight size={17} />
+            Be om offert <ArrowRight size={17} />
           </a>
         </div>
         <div class="foot-links">

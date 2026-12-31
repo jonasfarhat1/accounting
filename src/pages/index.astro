@@ -1,7 +1,5 @@
 ---
 import Explore from '../components/Explore.astro';
-import Film from '../components/Film.astro';
-import Calculator from '../components/demos/Calculator.astro';
 import Page from '../layouts/Page.astro';
 import Hands from '../components/Hands.astro';
 import { ArrowRight, Play, Plus, Check, Sparkles } from '@lucide/astro';
@@ -15,100 +13,79 @@ const logos = [
   ['Bokio', 82],
   ['Nordea', 103],
 ] as const;
+import { pages } from '../data/pages';
 const steps = [
   [
-    'Välj kunder',
-    'Be AI:n bokföra månaden för en kund, några stycken eller hela byrån.',
-    'Bokför mars för de här kunderna.',
-    'Jag börjar med de äldsta underlagen.',
-    'Lind Studio AB',
-    '12 underlag',
-    'Ek & Co AB',
-    '24 underlag',
-    'Norr Form AB',
-    '18 underlag',
+    'Du delar underlagen',
+    'Skicka månadens kvitton och fakturor digitalt. Vi sorterar dem och bokför affärshändelserna.',
+    'Har ni fått allt för mars?',
+    'Ja, vi har fått 34 underlag. Vi börjar med fakturorna.',
+    'Kvitton',
+    '21',
+    'Leverantörsfakturor',
+    '8',
+    'Kundfakturor',
+    '5',
   ],
   [
-    'Besvara frågor',
-    'När ett underlag saknar information får ni en fråga med ett förslag. Svaret sparas för just den kunden.',
+    'Vi stämmer av',
+    'Vi jämför bokföringen med banken och hör av oss om något behöver förtydligas.',
     'Vad är det som saknas?',
-    'Lind Studio har köpt en skärm. Betalades den med företagskortet?',
+    'Vi ser ett köp av en skärm. Betalade du med företagskortet?',
     'Underlag',
     'Kvitto 102',
     'Belopp',
     '3 490 kr',
-    'Förslag',
-    'Företagskort',
+    'Datum',
+    '18 mars',
   ],
   [
-    'Stäm av',
-    'AI:n jämför bokföringen med banken och visar vad som återstår. Ni granskar resultatet och avgör när månaden är klar.',
-    'Stäm av mars för Lind Studio.',
-    'Banken och bokföringen stämmer överens. Här är resultatet.',
-    'Bokfört saldo',
-    '142 580 kr',
-    'Bankens saldo',
-    '142 580 kr',
-    'Differens',
-    '0 kr',
+    'Vi går igenom resultatet',
+    'Du får en rapport och en genomgång av vad som har påverkat resultatet.',
+    'Hur gick det i mars?',
+    'Resultatet blev 38 000 kr före skatt. Här är månadens siffror.',
+    'Intäkter',
+    '92 000 kr',
+    'Kostnader',
+    '54 000 kr',
+    'Resultat',
+    '38 000 kr',
   ],
 ];
-const faq = [
-  [
-    'Måste kunderna byta bokföringsprogram?',
-    'Nej. Account AI läser och bokför direkt i Fortnox med en integrationslicens per kund. Aktiebolag kan även flytta verifikationer till Accounts bokföringsprogram med en SIE-fil.',
-  ],
-  [
-    'När börjar AI:n bokföra?',
-    'När ni ber den i chatten. Ni väljer om den ska bokföra eller bara ta fram förslag. Om uppgifter saknas frågar den er.',
-  ],
-  [
-    'Vem har tillgång till kundernas uppgifter?',
-    'Ni väljer vilka medarbetare som har tillgång till varje kund. AI:n ser aldrig lösenordet till Fortnox. I paketet Byrå har ni egna servrar hos Account.',
-  ],
-  [
-    'Vad kostar det att börja?',
-    'Byråkontot och ett företag är gratis. De första tio underlagen ingår en gång. Därefter kostar påfyllning 10 kr per underlag. För fler kunder erbjuder vi ett fast pris per kund och månad.',
-  ],
-  [
-    'Hur kommer vi igång?',
-    'Skapa ett konto och välj en kund att börja med. Koppla Fortnox och be AI:n bokföra i chatten. Ni kan lägga till banken och Skatteverket senare.',
-  ],
-];
+const faq = [pages.om.faq[0], ...pages.byt.faq, pages.priser.faq[0], pages.kontakt.faq[0]];
 ---
 
 <Page
-  title="AI för redovisningsbyråer"
-  description="Account AI bokför underlag och stämmer av månaden i Fortnox eller Account. Ni granskar och godkänner. Prova tio underlag gratis."
+  title="Redovisningsbyrå för småföretag"
+  description="Account hjälper småföretag med bokföring, lön, moms, bokslut och rådgivning. Berätta om ditt företag och be om en offert."
 >
   <section class="hero">
     <div class="stage">
       <Hands />
       <div class="pitch">
         <div class="eyebrow">
-          <i></i> AI för redovisningsbyråer
+          <i></i> Redovisningsbyrå för småföretag
         </div>
         <h1>
-          AI:n bokför.
+          Du driver.
           <br />
-          <span>Ni godkänner.</span>
+          <span>Vi bokför.</span>
         </h1>
         <p>
-          Account AI bokför och stämmer av månaden i Fortnox eller Account. För en kund eller flera
-          samtidigt.
+          Vi sköter bokföring, lön och bokslut. Du får en egen kontakt som hjälper dig förstå siffrorna.
         </p>
         <div class="actions">
           <a class="button lime" href={signup}>
-            Prova AI <ArrowRight size={19} />
+            Be om offert <ArrowRight size={19} />
           </a>
           <a class="button line" href="#sa-fungerar-det">
-            <Play size={15} fill="currentColor" /> Se demo
+            <Play size={15} fill="currentColor" /> Så jobbar vi
           </a>
         </div>
       </div>
     </div>
-    <a class="partners" href="/integrationer/">
-      <span>Fungerar med era system</span>
+    <a class="partners" href="/byt/">
+      <span>Byta byrå? Vi går igenom dina system</span>
       <div>
         {logos.map(([name, w]) => (
           <img src={'/logos/' + name.toLowerCase() + '.svg'} alt={name} width={w} style={'--w:' + w} />
@@ -123,8 +100,9 @@ const faq = [
           <i></i> Så fungerar det
         </div>
         <h2>
-          En hel månad
-          <br />i en chatt.
+          En månad
+          <br />
+          med Account.
         </h2>
         <div class="steps">
           {steps.map(([name, copy], i) => (
@@ -137,15 +115,15 @@ const faq = [
             </button>
           ))}
         </div>
-        <a class="textlink" href="/account-ai/">
-          Mer om Account AI <ArrowRight size={18} />
+        <a class="textlink" href="/bokforing/">
+          Mer om bokföring <ArrowRight size={18} />
         </a>
       </div>
       <div class="stage-demo" aria-live="polite">
         {steps.map(([, , question, response, ...rows], i) => (
           <div class="chat" hidden={i !== 0}>
             <div class="bar">
-              <Sparkles size={18} /> Account AI <small>Exempel</small>
+              <Sparkles size={18} /> Din redovisningskonsult <small>Exempel</small>
             </div>
             <p class="question">{question}</p>
             <p>{response}</p>
@@ -163,9 +141,8 @@ const faq = [
       </div>
     </div>
   </section>
-  <Explore items={['kundportal', 'onboarding-av-kunder', 'white-label']} title="Byrån och kunden." />
-  <Film />
-  <Calculator home />
+  <Explore items={['bokforing', 'lon', 'bokslut']} title="Våra tjänster" />
+  <Explore items={['skatt', 'radgivning', 'byt']} title="Skatt och rådgivning" />
   <section class="section wrap faq" id="fragor">
     <div>
       <h2>Vanliga frågor</h2>
