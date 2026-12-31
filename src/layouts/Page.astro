@@ -1,5 +1,6 @@
 ---
-import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
+import Print from '../components/Print.astro';
+import { ArrowUp, ArrowUpRight, ArrowRight, ChevronDown, Menu, X } from '@lucide/astro';
 import { signup, products, agencies, groups } from '../data/site';
 import '../styles/site.css';
 import '../styles/extended.css';
@@ -19,7 +20,7 @@ const { title, description } = Astro.props;
     )}
     <title>{title} — Account</title>
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">
       Hoppa till innehåll
     </a>
@@ -67,56 +68,64 @@ const { title, description } = Astro.props;
     </div>
     <main id="main">
       <slot />
-
-      <div class="closing">
-        <svg viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true">
-          {Array.from({ length: 54 }, (_, i) => (
-            <path
-              d={`M-20 ${60 + 5 * i} C 270 ${70 + i * 11} 270 ${490 - i * 4} 790 ${370 + i} S 1270 ${100 + i * 9} 1460 ${40 + i * 4}`}
-            />
-          ))}
-        </svg>
-        <h2>Redo för första månaden?</h2>
-        <p>Se hur Account AI tar fram ett förslag och prova att godkänna det.</p>
-        <a class="button dark" href={signup}>
-          Prova kontering <ArrowRight size={18} />
-        </a>
-      </div>
     </main>
     <footer id="sidfot">
-      <div class="foot">
-        {groups.map(([name, links]) => (
-          <div>
-            <h3>{name}</h3>
-            {links.map(([label, url]) => (
-              <a href={url}>{label}</a>
-            ))}
-          </div>
-        ))}
+      <div class="foot wrap">
+        <div class="invitation">
+          <Print tile={0} small />
+          <h2>Prova Account AI.</h2>
+          <p>
+            Från kvitto till kontering.
+            <br />
+            Testa med ett exempel.
+          </p>
+          <a class="button lime compact" href={signup}>
+            Starta demo <ArrowRight size={17} />
+          </a>
+        </div>
+        <div class="foot-links">
+          {groups.map(([name, links]) => (
+            <div>
+              <h3>{name}</h3>
+              {links.map(([label, url]) => (
+                <a href={url}>{label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-      <div class="fine">© {new Date().getFullYear()} Account</div>
+      <div class="fine wrap">
+        <span>© {new Date().getFullYear()} Account</span>
+        <a href="#top">
+          Till toppen <ArrowUp size={16} />
+        </a>
+      </div>
       <a class="wordmark" href="/" aria-label="Account startsida">
-        <svg aria-hidden="true" viewBox="0 0 1000 220">
+        <svg aria-hidden="true" viewBox="0 0 1000 223">
           <defs>
-            <linearGradient id="metal" x2="0" y2="1">
-              <stop stop-color="#fff" />
-              <stop offset=".48" stop-color="#878b91" />
-              <stop offset="1" stop-color="#050506" />
+            <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.6" fill="#10110e" />
+            </pattern>
+            <linearGradient id="fade" x2="0" y2="1">
+              <stop offset=".45" stop-color="#10110e" />
+              <stop offset="1" stop-color="#10110e" stop-opacity="0" />
             </linearGradient>
+            <text
+              id="letters"
+              x="0"
+              y="215"
+              font-size="274"
+              font-weight="620"
+              letter-spacing="-16"
+              textLength="920"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              Account
+            </text>
           </defs>
-          <text
-            x="0"
-            y="214"
-            font-size="274"
-            font-weight="620"
-            letter-spacing="-16"
-            textLength="920"
-            lengthAdjust="spacingAndGlyphs"
-            fill="url(#metal)"
-          >
-            Account
-          </text>
-          <circle cx="966" cy="40" r="31" fill="#d9ff3a" />
+          <use href="#letters" fill="url(#dots)" />
+          <use href="#letters" fill="url(#fade)" />
+          <circle cx="963" cy="39" r="31" fill="#d9ff3a" />
         </svg>
       </a>
     </footer>

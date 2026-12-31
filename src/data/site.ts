@@ -12,8 +12,10 @@ export const agencies = [
   ['Vanliga frågor', '/#fragor'],
 ];
 export const groups = [
-  ['Produkter', [products[0], ['Integrationer', '/integrationer/'], agencies[1]]],
-  ['För byråer', [agencies[0], products[3], products[1], products[2], agencies[3]]],
-  ['Resurser', [['Priser och paket', '/priser/'], agencies[3], ['Produktdemo', '/#sa-fungerar-det']]],
-  ['Account', [agencies[2], ['Kontakt', '/kontakt/'], ['Prova AI', signup]]],
+  ['Produkter', [...products, ['Integrationer', '/integrationer/']]],
+  [
+    'För byråer',
+    [agencies[0], agencies[1], ['Priser och paket', '/priser/'], ['Produktdemo', '/#sa-fungerar-det']],
+  ],
+  ['Account', [agencies[2], ['Kontakt', '/kontakt/'], agencies[3]]],
 ] as const;
