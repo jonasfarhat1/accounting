@@ -1,0 +1,30 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  copy: string;
+  note?: string;
+  reverse?: boolean;
+}
+const { label, title, copy, note, reverse } = Astro.props;
+---
+
+<section class:list={['lab', { reverse }]} id="demo">
+  <div class="wrap lab-grid">
+    <div class="lab-intro">
+      <div class="eyebrow">
+        <i></i>
+        {label}
+      </div>
+      <h2>{title}</h2>
+      <p>{copy}</p>
+      <slot name="controls" />
+      {note && <small>{note}</small>}
+    </div>
+    <div class="playground">
+      <div class="surface">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

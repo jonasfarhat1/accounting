@@ -92,7 +92,7 @@ export const pages = [
     label: 'Arbetssätt',
     heading: 'Flera kunder samtidigt.',
     intro:
-      'Låt AI:n gå igenom flera månaders bokföring parallellt. Börja arbetsdagen med de frågor som kräver er kunskap om kunden.',
+      'Låt AI:n gå igenom månadens bokföring för flera företag parallellt. Börja arbetsdagen med de frågor som kräver er kunskap om kunden.',
     rows: [
       [
         'Fördela arbetet',

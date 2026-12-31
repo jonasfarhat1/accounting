@@ -2,6 +2,7 @@
 import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Play } from '@lucide/astro';
 import { login, signup, products, agencies, terms, groups } from '../data/site';
 import '../styles/site.css';
+import '../styles/extended.css';
 const { title, description } = Astro.props;
 ---
 
@@ -22,46 +23,48 @@ const { title, description } = Astro.props;
     <a class="skip" href="#main">
       Hoppa till innehåll
     </a>
-    <header>
-      <a href="/" class="logo" aria-label="Dooer startsida">
-        <img alt="Dooer" src="/assets/dooer.svg" width="100" height="28" />
-      </a>
-      <nav id="nav" aria-label="Huvudmeny">
-        {(
-          [
-            ['Produkter', products],
-            ['För byråer', agencies],
-          ] as const
-        ).map(([label, links]) => (
-          <details class="drop" name="nav">
-            <summary>
-              {label}
-              <ChevronDown size={15} />
-            </summary>
-            <div>
-              {links.map(([name, url]) => (
-                <a href={url}>
-                  {name}
-                  {name === 'White label' && <small>Snart</small>}
-                </a>
-              ))}
-            </div>
-          </details>
-        ))}
-        <a href="/integrationer/">Integrationer</a>
-        <a href="/priser/">Priser</a>
-        <a href="/kontakt/">Kontakt</a>
-      </nav>
-      <div class="actions">
-        <a href={login} class="button dark compact">
-          Logga in <ArrowUpRight size={17} />
+    <div class="site-bar">
+      <header>
+        <a href="/" class="logo" aria-label="Dooer startsida">
+          <img alt="Dooer" src="/assets/dooer.svg" width="100" height="28" />
         </a>
-        <button class="toggle" aria-controls="nav" aria-label="Meny" aria-expanded="false">
-          <Menu />
-          <X />
-        </button>
-      </div>
-    </header>
+        <nav id="nav" aria-label="Huvudmeny">
+          {(
+            [
+              ['Produkter', products],
+              ['För byråer', agencies],
+            ] as const
+          ).map(([label, links]) => (
+            <details class="drop" name="nav">
+              <summary>
+                {label}
+                <ChevronDown size={15} />
+              </summary>
+              <div>
+                {links.map(([name, url]) => (
+                  <a href={url}>
+                    {name}
+                    {name === 'White label' && <small>Snart</small>}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+          <a href="/integrationer/">Integrationer</a>
+          <a href="/priser/">Priser</a>
+          <a href="/kontakt/">Kontakt</a>
+        </nav>
+        <div class="actions">
+          <a href={login} class="button dark compact">
+            Logga in <ArrowUpRight size={17} />
+          </a>
+          <button class="toggle" aria-controls="nav" aria-label="Meny" aria-expanded="false">
+            <Menu />
+            <X />
+          </button>
+        </div>
+      </header>
+    </div>
     <main id="main">
       <slot />
     </main>
@@ -133,6 +136,32 @@ const { title, description } = Astro.props;
     </dialog>
     <script>
       const nav = document.querySelector('nav')!;
+      const bar = document.querySelector<HTMLElement>('.site-bar')!;
+      let lastY = window.scrollY;
+      window.addEventListener(
+        'scroll',
+        () => {
+          const y = Math.max(0, window.scrollY);
+          if (Math.abs(y - lastY) < 10 && y > 0) return;
+          const expanded = nav.classList.contains('open') || !!nav.querySelector('details[open]');
+          bar.classList.toggle('away', !expanded && y > 140 && y > lastY);
+          bar.classList.toggle('floating', y > 8);
+          lastY = y;
+        },
+        { passive: true },
+      );
+      bar.addEventListener('focusin', () => bar.classList.remove('away'));
+      const art = document.querySelector<HTMLElement>('.object, .stage');
+      if (art && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+        art.addEventListener('pointermove', (e) => {
+          const rect = art.getBoundingClientRect();
+          art.style.setProperty('--x', e.clientX - rect.left + 'px');
+          art.style.setProperty('--y', e.clientY - rect.top + 'px');
+          art.classList.add('lit');
+        });
+        art.addEventListener('pointerleave', () => art.classList.remove('lit'));
+      }
+
       const toggle = document.querySelector('.toggle')!;
       function menu(open: boolean) {
         nav.classList.toggle('open', open);
@@ -155,6 +184,7 @@ const { title, description } = Astro.props;
       document.querySelectorAll('[data-movie]').forEach((btn) =>
         btn.addEventListener('click', () => {
           dialog.showModal();
+          video.currentTime = Number(btn.getAttribute('data-movie')) || 0;
           video.play().catch(() => {});
         }),
       );

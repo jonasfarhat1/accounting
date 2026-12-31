@@ -818,28 +818,6 @@ video {
 [hidden] {
   display: none !important;
 }
-.inner {
-  text-align: center;
-  padding: clamp(66px, 8vw, 140px) 0;
-}
-.inner .eyebrow {
-  justify-content: center;
-}
-.inner h1 {
-  max-width: 14em;
-  margin: 28px auto;
-  font-size: clamp(44px, 6.1vw, 90px);
-}
-.inner p {
-  font-size: clamp(18px, 1.5vw, 23px);
-  max-width: 32em;
-  text-wrap: pretty;
-  margin: auto;
-}
-.inner .actions {
-  margin-top: 32px;
-  flex-wrap: wrap;
-}
 .entries,
 .notes,
 .contact {
@@ -882,9 +860,7 @@ video {
   border-radius: 28px;
   padding: 48px 20px;
 }
-.contact > svg {
-  margin: 0 auto 20px;
-}
+
 .contact .actions {
   margin-top: 16px;
 }
@@ -1048,13 +1024,5 @@ video {
   }
   .systems span {
     font-size: 14px;
-  }
-  .inner h1 {
-    overflow-wrap: anywhere;
-  }
-  .inner .button {
-    padding: 0 16px;
-    font-size: 14px;
-    height: 46px;
   }
 }

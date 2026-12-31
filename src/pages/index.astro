@@ -1,4 +1,7 @@
 ---
+import Explore from '../components/Explore.astro';
+import Film from '../components/Film.astro';
+import Calculator from '../components/demos/Calculator.astro';
 import Page from '../layouts/Page.astro';
 import Hands from '../components/Hands.astro';
 import { ArrowRight, Play, Plus, Check, Sparkles } from '@lucide/astro';
@@ -160,6 +163,9 @@ const faq = [
       </div>
     </div>
   </section>
+  <Explore items={['kundportal', 'onboarding-av-kunder', 'white-label']} title="Byrån och kunden." />
+  <Film />
+  <Calculator home />
   <section class="section wrap faq" id="fragor">
     <div>
       <h2>Vanliga frågor</h2>

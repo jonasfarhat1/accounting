@@ -1,0 +1,92 @@
+---
+import Lab from '../Lab.astro';
+import { Send, Copy } from '@lucide/astro';
+---
+
+<Lab
+  label="Mejla Dooer"
+  title="Vad vill ni prata om?"
+  copy="Välj ett ämne och fyll i det som är relevant. Ni kan granska mejlet i er e-postapp innan ni skickar det."
+  note="Skriv inga kundnamn, personnummer eller lösenord. Inget skickas från den här sidan."
+>
+  <div class="panel-head">
+    <Send size={20} /> Till hej@dooer.com
+  </div>
+  <div class="compose">
+    <label>
+      Ämne
+      <select id="topic">
+        <option>Komma igång</option>
+        <option>Pris för Byrå</option>
+        <option>Pris för Byrå Enterprise</option>
+        <option>Integrationer</option>
+        <option>White label</option>
+        <option>Annan fråga</option>
+      </select>
+    </label>
+    <label>
+      Meddelande<textarea rows="5" maxlength="850" id="message"></textarea>
+    </label>
+    <div class="tool-row">
+      <a class="button dark compact" id="draft" href="mailto:hej@dooer.com">
+        Öppna mejlapp <Send size={15} />
+      </a>
+      <button id="copy-message">
+        <Copy size={15} /> Kopiera text
+      </button>
+    </div>
+    <small role="status"></small>
+  </div>
+</Lab>
+<script>
+  const topic = document.querySelector<HTMLSelectElement>('#topic')!;
+  const message = document.querySelector<HTMLTextAreaElement>('#message')!;
+  const draft = document.querySelector<HTMLAnchorElement>('#draft')!;
+  const status = document.querySelector('.compose small')!;
+  const params = new URLSearchParams(location.search);
+  const messages = [
+    'Hej! Vi vill prova Dooer AI på vår byrå. Hur kommer vi igång med vår första kund?',
+    'Hej! Vi vill ha ett pris för Byrå.\n\nAntal kunder: \nBokföringsprogram: ',
+    'Hej! Vi är intresserade av Byrå Enterprise med egen drift.\n\nAntal kunder: \nVår driftmiljö: ',
+    'Hej! Vi vill veta mer om en integration.\n\nSystem vi använder: \nDet vi vill göra: ',
+    'Hej! Vi är intresserade av white label. När kan vi använda vår egen profil i kundportalen?',
+    'Hej! ',
+  ];
+  topic.selectedIndex =
+    params.get('plan') === 'byra-enterprise'
+      ? 2
+      : params.get('plan') === 'dooer-ai'
+        ? 1
+        : params.get('amne') === 'system'
+          ? 3
+          : params.get('amne') === 'profil'
+            ? 4
+            : 0;
+  const update = () => {
+    draft.href =
+      'mailto:hej@dooer.com?subject=' +
+      encodeURIComponent(topic.value) +
+      '&body=' +
+      encodeURIComponent(message.value);
+    status.textContent = '';
+  };
+  function change() {
+    message.value = messages[topic.selectedIndex];
+    update();
+  }
+  topic.onchange = change;
+  message.oninput = () => {
+    messages[topic.selectedIndex] = message.value;
+    update();
+  };
+  change();
+  document.getElementById('copy-message')!.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      status.textContent = 'Meddelandet har kopierats.';
+    } catch {
+      message.select();
+      status.textContent = 'Kopiera den markerade texten.';
+    }
+  };
+</script>

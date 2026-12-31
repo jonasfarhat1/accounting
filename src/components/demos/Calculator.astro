@@ -1,0 +1,92 @@
+---
+import Lab from '../Lab.astro';
+import { ArrowRight, Calculator as CalculatorIcon } from '@lucide/astro';
+const { time = false, home = false } = Astro.props;
+---
+
+<Lab
+  reverse={home}
+  label={time ? 'Räkneexempel · Arbetstid' : 'Räkneexempel · Gratispaketet'}
+  title={time ? 'Vad ryms i veckan?' : 'Vad kostar nästa underlag?'}
+  copy={
+    time
+      ? 'Utgå från en 40-timmarsvecka med löpande bokföring. Hur mycket tid skulle bli kvar om ni i stället ägnade en del av varje dag åt frågor och granskning?'
+      : 'Byråkontot och ett företag ingår. De första tio underlagen är gratis en gång. Därefter kostar varje underlag 10 kr.'
+  }
+  note={
+    time
+      ? 'Ett scenario med fem arbetsdagar. Utfallet beror på era kunder och hur ofta AI:n behöver fråga.'
+      : 'Gäller påfyllning för ett företag. Fortnox integrationslicens tillkommer för Fortnox-kunder.'
+  }
+>
+  <a
+    class="textlink"
+    slot="controls"
+    href={time ? '/dooer-ai/' : home ? '/priser/' : '/kontakt/?plan=dooer-ai'}
+  >
+    {time ? 'Så fungerar Dooer AI' : home ? 'Jämför alla paket' : 'Be om pris för fler kunder'}
+    <ArrowRight size={17} />
+  </a>
+  <div class="panel-head">
+    <CalculatorIcon size={19} />
+    {time ? 'Arbetsvecka' : 'Påfyllning'}
+    <small>{time ? '5 dagar' : '1 företag'}</small>
+  </div>
+  <div class="calc" data-type={time ? 'time' : 'price'}>
+    <label for="amount">
+      {time ? 'Granskning per dag' : 'Antal underlag'}
+      <output id="quantity" for="amount">
+        {time ? '2 h' : '25'}
+      </output>
+    </label>
+    <input
+      id="amount"
+      type="range"
+      min={time ? 1 : 0}
+      max={time ? 8 : 100}
+      step={time ? 0.5 : 1}
+      value={time ? 2 : 25}
+    />
+    {time ? (
+      <div class="bars">
+        {['Mån', 'Tis', 'Ons', 'Tor', 'Fre'].map((day) => (
+          <div>
+            <div></div>
+            {day}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <label class="used">
+        <input type="checkbox" id="used" />
+        De 10 fria underlagen är redan använda
+      </label>
+    )}
+    <div class="total" aria-live="polite">
+      <span>{time ? 'Tid kvar per vecka' : 'Kostnad för påfyllning'}</span>
+      <strong>{time ? '30 h' : '150 kr'}</strong>
+      <p>{time ? '10 timmar till frågor och granskning.' : '15 underlag × 10 kr'}</p>
+    </div>
+  </div>
+</Lab>
+<script>
+  const calc = document.querySelector<HTMLElement>('.calc')!;
+  const range = calc.querySelector<HTMLInputElement>('#amount')!;
+  const used = calc.querySelector<HTMLInputElement>('#used');
+  function update() {
+    const value = range.valueAsNumber;
+    const time = calc.dataset.type === 'time';
+    const billable = Math.max(0, value - (used?.checked ? 0 : 10));
+    const format = (n: number) => n.toLocaleString('sv-SE');
+    calc.querySelector('output')!.textContent = format(value) + (time ? ' h' : '');
+    calc.querySelector('strong')!.textContent = time
+      ? format(40 - value * 5) + ' h'
+      : format(billable * 10) + ' kr';
+    calc.querySelector('p')!.textContent = time
+      ? format(5 * value) + ' timmar till frågor och granskning.'
+      : billable + ' underlag × 10 kr';
+    calc.style.setProperty('--review', (value / 8) * 100 + '%');
+  }
+  calc.addEventListener('input', update);
+  update();
+</script>

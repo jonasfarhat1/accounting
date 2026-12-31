@@ -1,0 +1,73 @@
+---
+import Lab from '../Lab.astro';
+import { FileSpreadsheet, ArrowRight, Check, RotateCcw } from '@lucide/astro';
+---
+
+<Lab
+  label="Testa en import"
+  title="Vilka ska med?"
+  copy="En kund finns redan i Dooer. Välj vilka av de andra företagen ni vill lägga upp och granska nästa steg för varje kund."
+  note="Fiktivt kundregister. Inga konton skapas och inga inbjudningar skickas."
+>
+  <div class="panel-head">
+    <FileSpreadsheet /> Kunder.xlsx <small>Demo</small>
+  </div>
+  <div id="client-select">
+    {['Norr Form AB', 'Lind Studio AB', 'Ek & Co AB', 'Fjäll Reklam AB'].map((name, i) => (
+      <label class="choice">
+        <input type="checkbox" value={name} disabled={i === 1} checked={i === 0 || i === 2} />
+        {name}
+        {i === 1 && <small>Finns redan</small>}
+      </label>
+    ))}
+    <button id="review" class="button compact dark">
+      Granska <span>2 företag</span>
+      <ArrowRight size={16} />
+    </button>
+  </div>
+  <div id="client-list" hidden>
+    <h3>Att göra före start</h3>
+    {['Norr Form AB', 'Lind Studio AB', 'Ek & Co AB', 'Fjäll Reklam AB'].map((name, i) => (
+      <div class="record">
+        <Check size={16} />
+        <div>
+          {name}
+          <p>
+            {
+              [
+                'Godkänn Fortnox-kopplingen.',
+                '',
+                'Kontrollera momsperioden med kunden.',
+                'Be firmatecknaren koppla banken.',
+              ][i]
+            }
+          </p>
+        </div>
+      </div>
+    ))}
+    <button id="change" class="textlink">
+      <RotateCcw size={15} /> Ändra urval
+    </button>
+  </div>
+</Lab>
+<script>
+  const clients = document.querySelectorAll<HTMLInputElement>('.choice input');
+  const review = document.querySelector<HTMLButtonElement>('#review')!;
+  clients.forEach(
+    (input) =>
+      (input.onchange = () => {
+        const n = Array.from(clients).filter((c) => c.checked).length;
+        review.disabled = !n;
+        review.querySelector('span')!.textContent = n + ' företag';
+      }),
+  );
+  function showList(open: boolean) {
+    document
+      .querySelectorAll<HTMLElement>('.record')
+      .forEach((el, i) => (el.hidden = !clients[i].checked));
+    document.getElementById('client-list')!.hidden = !open;
+    document.getElementById('client-select')!.hidden = open;
+  }
+  review.onclick = () => showList(true);
+  document.getElementById('change')!.onclick = () => showList(false);
+</script>

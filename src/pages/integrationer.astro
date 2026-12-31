@@ -1,4 +1,8 @@
 ---
+import Intro from '../components/Intro.astro';
+import Questions from '../components/Questions.astro';
+import Guide from '../components/demos/Guide.astro';
+import Explore from '../components/Explore.astro';
 import { Search, ArrowRight } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
 const systems = [
@@ -60,18 +64,26 @@ const systems = [
   title="Integrationer"
   description="Hitta ert bokföringsprogram eller er bank och se hur det fungerar med Dooer AI."
 >
-  <div class="inner wrap">
-    <div class="eyebrow">
-      <i></i> Integrationer
-    </div>
-    <h1>Hitta ert system.</h1>
-    <p>Se var AI:n bokför direkt, vilka banker ni kan koppla och när ni behöver en fil.</p>
+  <Intro
+    label="Integrationer"
+    slug="integrationer"
+    heading="Hitta ert system."
+    action=""
+    intro="Se var AI:n bokför direkt, vilka banker ni kan koppla och när ni behöver en fil."
+  >
     <label class="search">
       <Search size={20} />
       <input aria-label="Sök system" type="search" placeholder="Sök program, bank eller tjänst" />
     </label>
-  </div>
+    <a href="#demo" class="textlink">
+      Prova guiden <ArrowRight size={17} />
+    </a>
+  </Intro>
   <div class="wrap entries directory">
+    <div class="catalog-label">
+      <h2>System och tjänster</h2>
+      <span role="status" id="hits"></span>
+    </div>
     {systems.map(([name, copy, items]) => (
       <section>
         <div>
@@ -88,10 +100,13 @@ const systems = [
     <p id="empty" role="status" hidden>
       Inga träffar. Prova en annan sökning eller fråga oss om ert system.
     </p>
-    <a href="/kontakt/" class="textlink">
+    <a href="/kontakt/?amne=system#demo" class="textlink">
       Fråga om en integration <ArrowRight size={17} />
     </a>
   </div>
+  <Guide integration />
+  <Explore items={['byt', 'dooer-ai', 'kundportal']} />
+  <Questions slug="integrationer" />
 </Page>
 <script>
   const search = document.querySelector('input')!;
@@ -109,6 +124,8 @@ const systems = [
       group.toggleAttribute('hidden', !found);
       if (found) matches++;
     });
+    const count = document.querySelectorAll('.directory .systems span:not([hidden])').length;
+    document.getElementById('hits')!.textContent = q ? count + ' träff' + (count === 1 ? '' : 'ar') : '';
     document.querySelector('#empty')!.toggleAttribute('hidden', matches > 0);
   });
 </script>

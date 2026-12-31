@@ -1,0 +1,64 @@
+---
+import { getImage } from 'astro:assets';
+import sheet from '../assets/motifs.png';
+interface Props {
+  tile: number;
+  small?: boolean;
+}
+const { tile, small } = Astro.props;
+const image = await getImage({ src: sheet, width: 840, quality: 93, format: 'webp' });
+---
+
+<canvas
+  width="970"
+  height="970"
+  aria-hidden="true"
+  class="print"
+  data-sheet={image.src}
+  data-tile={tile}
+  data-resolution={small ? 56 : 90}
+></canvas>
+<script>
+  const posters = document.querySelectorAll<HTMLCanvasElement>('.print');
+  const sheet = new Image();
+  sheet.onload = () => {
+    for (const canvas of posters) {
+      const tile = Number(canvas.dataset.tile);
+      // The stopwatch extends slightly above the middle row of the illustration sheet.
+      const bounds = [0, tile % 3 === 1 ? 0.317 : 0.335, 0.665, 1];
+      const row = Math.floor(tile / 3);
+      const n = Number(canvas.dataset.resolution);
+      const sample = document.createElement('canvas');
+      sample.width = sample.height = n;
+      const ctx = sample.getContext('2d')!;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(
+        sheet,
+        ((tile % 3) / 3) * sheet.width,
+        bounds[row] * sheet.height,
+        sheet.width / 3,
+        (bounds[row + 1] - bounds[row]) * sheet.height,
+        0,
+        0,
+        n,
+        n,
+      );
+      const pixels = ctx.getImageData(0, 0, n, n).data;
+      const paint = canvas.getContext('2d')!;
+      const unit = canvas.width / n;
+      paint.fillStyle = '#11120f';
+      paint.beginPath();
+      for (let i = 0; i < n * n; i++) {
+        const shade = 1 - pixels[i * 4] / 255;
+        if (shade < 0.052) continue;
+        const radius = unit * Math.min(0.515, 0.56 * shade ** 0.72);
+        const x = ((i % n) + 0.5) * unit,
+          y = (Math.floor(i / n) + 0.5) * unit;
+        paint.moveTo(x + radius, y);
+        paint.arc(x, y, radius, 0, 2 * Math.PI);
+      }
+      paint.fill();
+    }
+  };
+  if (posters.length) sheet.src = posters[0].dataset.sheet!;
+</script>

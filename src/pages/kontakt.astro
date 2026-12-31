@@ -1,5 +1,9 @@
 ---
-import { Mail, ArrowUpRight, Copy } from '@lucide/astro';
+import Intro from '../components/Intro.astro';
+import Questions from '../components/Questions.astro';
+import Message from '../components/demos/Message.astro';
+import Explore from '../components/Explore.astro';
+import { ArrowUpRight, Copy } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
 ---
 
@@ -7,34 +11,46 @@ import Page from '../layouts/Page.astro';
   title="Kontakta oss"
   description="Kontakta Dooer om priser, integrationer och hur ni kommer igång med Dooer AI."
 >
-  <div class="inner wrap">
-    <div class="eyebrow">
-      <i></i> Kontakt
-    </div>
-    <h1>Prata med oss.</h1>
-    <p id="lead">
-      Vill ni veta vad det kostar, vilka system ni kan koppla eller hur ni kommer igång? Skriv till oss
-      så går vi igenom det tillsammans.
-    </p>
-    <div class="actions">
-      <a class="button lime" id="contact" href="https://www.dooer.com/kontakt#h-ct-form">
-        Öppna kontaktformulär <ArrowUpRight size={18} />
-      </a>
-    </div>
-  </div>
+  <Intro
+    label="Kontakt"
+    heading="Prata med oss."
+    slug="kontakt"
+    action="Förbered ett mejl"
+    intro="Vill ni veta vad det kostar, vilka system ni kan koppla eller hur ni kommer igång? Skriv till oss så går vi igenom det tillsammans."
+  >
+    <a class="button line" id="contact" href="https://www.dooer.com/kontakt#h-ct-form">
+      Kontaktformulär <ArrowUpRight size={18} />
+    </a>
+  </Intro>
+  <Message />
+  <Explore title="Hitta svar direkt." items={['priser', 'integrationer', 'onboarding-av-kunder']} />
   <div class="contact wrap">
-    <Mail size={28} />
-    <h2>Föredrar ni mejl?</h2>
-    <div class="actions">
-      <a id="email" class="textlink" href="mailto:hej@dooer.com">
-        hej@dooer.com
-      </a>
-      <button id="copy" aria-label="Kopiera e-postadress">
-        <Copy size={17} />
-      </button>
+    <div>
+      <h2>Dooer AB</h2>
+      <p>Org.nr 559435-6940 · Säte i Västerås</p>
     </div>
-    <small role="status"></small>
+    <div>
+      <h3>Postadress</h3>
+      <p>
+        Kivra 559435-6940
+        <br />
+        106 31 Stockholm
+      </p>
+    </div>
+    <div>
+      <h3>E-post</h3>
+      <div class="actions">
+        <a id="email" class="textlink" href="mailto:hej@dooer.com">
+          hej@dooer.com
+        </a>
+        <button id="copy" aria-label="Kopiera e-postadress">
+          <Copy size={17} />
+        </button>
+      </div>
+      <small role="status"></small>
+    </div>
   </div>
+  <Questions slug="kontakt" />
 </Page>
 <script>
   const plan = new URLSearchParams(location.search).get('plan');

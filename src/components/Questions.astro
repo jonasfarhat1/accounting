@@ -1,0 +1,26 @@
+---
+import { Plus, ArrowRight } from '@lucide/astro';
+import { questions } from '../data/questions';
+const { slug } = Astro.props;
+const contact = slug === 'kontakt';
+---
+
+<section class="section wrap faq" id="fragor">
+  <div>
+    <h2>Vanliga frågor</h2>
+    <a href={contact ? 'https://www.dooer.com/kunskapsbas' : '/kontakt/'} class="textlink">
+      {contact ? 'Till kunskapsbasen' : 'Kontakta oss'} <ArrowRight size={17} />
+    </a>
+  </div>
+  <div>
+    {questions[slug].map(([q, a]) => (
+      <details>
+        <summary>
+          {q}
+          <Plus size={21} />
+        </summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</section>

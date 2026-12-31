@@ -1,0 +1,84 @@
+---
+import Lab from '../Lab.astro';
+import { Layers, ChartNoAxesColumn, Mail } from '@lucide/astro';
+---
+
+<Lab
+  label="Förhandsvisning · Kommer snart"
+  title="Prova er profil."
+  copy="Skriv byråns namn och välj färg. Växla mellan portalen och ett mejl för att se vad kunden skulle möta."
+  note="En illustration av den kommande funktionen. Inget sparas."
+>
+  <div class="brand-controls" slot="controls">
+    <label>
+      Byrånamn
+      <input id="agency" value="Forma Ekonomi" maxlength="28" autocomplete="off" />
+    </label>
+    <div class="swatches">
+      {['#46307a', '#00543e', '#932946', '#124293', '#171914'].map((color, i) => (
+        <button
+          aria-label={['Plommon', 'Skogsgrön', 'Vinröd', 'Blå', 'Svart'][i]}
+          style={'background:' + color}
+          aria-pressed={i === 0}
+          data-color={color}
+        ></button>
+      ))}
+    </div>
+  </div>
+  <div class="switches" id="brand-view">
+    <button aria-pressed="true">Kundportal</button>
+    <button aria-pressed="false">Mejl</button>
+  </div>
+  <div class="identity">
+    <div class="letterhead">
+      <Layers size={26} />
+      <b>Forma Ekonomi</b>
+    </div>
+    <div class="brand-page">
+      <h3>Hej, Alex!</h3>
+      <p>Här är det som väntar i Lind Studio AB.</p>
+      <div class="record">
+        <Mail size={18} /> Frågor från byrån <strong>2</strong>
+      </div>
+      <div class="record">
+        <ChartNoAxesColumn size={18} /> Rapporter <strong>1</strong>
+      </div>
+    </div>
+    <div class="brand-page" hidden>
+      <h3>Mars är klar.</h3>
+      <p>
+        Hej Alex! Nu finns månadsrapporten för Lind Studio AB i kundportalen. Hör av dig om du vill gå
+        igenom siffrorna tillsammans.
+      </p>
+      <p>
+        Hälsningar,
+        <br />
+        <b>Forma Ekonomi</b>
+      </p>
+    </div>
+  </div>
+</Lab>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#agency')!;
+  input.oninput = () =>
+    document
+      .querySelectorAll('.identity b')
+      .forEach((el) => (el.textContent = input.value.trim() || 'Er byrå'));
+  for (const selector of ['.swatches', '#brand-view']) {
+    const controls = document.querySelectorAll<HTMLButtonElement>(selector + ' button');
+    controls.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          controls.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+          if (button.dataset.color)
+            document
+              .querySelector<HTMLElement>('.identity')!
+              .style.setProperty('--brand', button.dataset.color);
+          else
+            document
+              .querySelectorAll<HTMLElement>('.brand-page')
+              .forEach((page, n) => (page.hidden = i !== n));
+        }),
+    );
+  }
+</script>

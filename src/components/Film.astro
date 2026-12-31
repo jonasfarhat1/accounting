@@ -1,0 +1,59 @@
+---
+import { Play } from '@lucide/astro';
+const { chapter = 0 } = Astro.props;
+const chapters = [
+  ['En kund', 'Se hur ett uppdrag i chatten blir en bokförd och avstämd månad för en kund.', 0, '0:00'],
+  [
+    'Tre kunder',
+    'Följ tre kunder parallellt och se hur ekonomen hanterar frågor medan AI:n fortsätter.',
+    62,
+    '1:02',
+  ],
+  [
+    'Tio kunder',
+    'Se hur samma uppdrag kan sätta i gång bokföringen för tio kunder samtidigt.',
+    117,
+    '1:57',
+  ],
+] as const;
+---
+
+<section class="cinema" id="film">
+  <div class="wrap reel">
+    <div>
+      <div class="eyebrow">
+        <i></i>Produktfilm · 2 min 47 sek
+      </div>
+      <h2>
+        Följ en månad
+        <br />i Dooer AI.
+      </h2>
+      <div class="scene-list">
+        {chapters.map(([name, , time, stamp], i) => (
+          <button
+            data-movie={time}
+            aria-label={'Spela från ' + stamp + ' · ' + name}
+            class:list={['scene', { featured: i === chapter }]}
+          >
+            <span>{stamp}</span>
+            {name}
+            <Play size={16} fill="currentColor" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div>
+      <button
+        data-movie={chapters[chapter][2]}
+        class="cinema-poster"
+        aria-label={'Spela från kapitlet ' + chapters[chapter][0]}
+      >
+        <img src="/assets/close-month.film.poster.jpg" alt="" width="1280" height="720" loading="lazy" />
+        <span>
+          <Play size={26} fill="currentColor" />
+        </span>
+      </button>
+      <p>{chapters[chapter][1]}</p>
+    </div>
+  </div>
+</section>

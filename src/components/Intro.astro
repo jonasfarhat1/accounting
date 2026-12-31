@@ -1,0 +1,40 @@
+---
+import Print from './Print.astro';
+import { ArrowDownRight } from '@lucide/astro';
+const { label, heading, intro, slug, action = 'Prova demo', anchor = '#demo' } = Astro.props;
+const tiles: Record<string, number> = {
+  'dooer-ai': 0,
+  kundportal: 1,
+  'onboarding-av-kunder': 2,
+  'white-label': 3,
+  arbetssatt: 4,
+  integrationer: 5,
+  om: 6,
+  priser: 7,
+  kontakt: 8,
+  byt: 2,
+};
+---
+
+<section class="intro wrap" data-page={slug}>
+  <div>
+    <div class="eyebrow">
+      <i></i>
+      {label}
+    </div>
+    <h1>{heading}</h1>
+    <p id="lead">{intro}</p>
+    <div class="actions">
+      {action && (
+        <a class="button lime" href={anchor}>
+          {action}
+          <ArrowDownRight size={19} />
+        </a>
+      )}
+      <slot />
+    </div>
+  </div>
+  <div class="object">
+    <Print tile={tiles[slug]} />
+  </div>
+</section>

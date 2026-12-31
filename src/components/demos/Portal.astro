@@ -1,0 +1,72 @@
+---
+import Lab from '../Lab.astro';
+import { Bell, Check, Paperclip, RotateCcw } from '@lucide/astro';
+---
+
+<Lab
+  label="Kundens vy · Demo"
+  title="Två saker kvar i mars."
+  copy="En kund har fått en fråga och en påminnelse från er. Prova att svara och bifoga ett exempelkvitto. Uppgiftslistan uppdateras direkt."
+  note="Allt sker i den här demonstrationen. Inga filer laddas upp."
+>
+  <div class="panel-head">
+    <Bell /> Lind Studio AB{' '}
+    <small id="count" aria-live="polite">
+      2 uppgifter
+    </small>
+  </div>
+  <div class="task">
+    <h3>Hur betalades tågresan?</h3>
+    <p>Stockholm–Västerås · 12 mars · 280 kr</p>
+    <div class="tool-row">
+      <button>Företagskort</button>
+      <button>Privat utlägg</button>
+    </div>
+    <div class="result" hidden>
+      <Check size={16} />
+      <span></span>
+    </div>
+  </div>
+  <div class="task">
+    <h3>Vi saknar ett kvitto</h3>
+    <p>Kontorsbutiken · 21 mars · 649 kr</p>
+    <div class="tool-row">
+      <button>
+        <Paperclip size={15} /> Bifoga exempelkvitto
+      </button>
+    </div>
+    <div class="result" hidden>
+      <Check size={16} />
+      <span></span>
+    </div>
+  </div>
+  <button class="textlink" id="again">
+    <RotateCcw size={15} /> Börja om
+  </button>
+</Lab>
+<script>
+  const tasks = document.querySelectorAll<HTMLElement>('.task');
+  const count = document.querySelector('#count')!;
+  tasks.forEach((task, i) => {
+    task.querySelectorAll('button').forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          task.querySelector<HTMLElement>('.tool-row')!.hidden = true;
+          task.querySelector<HTMLElement>('.result')!.hidden = false;
+          task.querySelector('span')!.textContent = i
+            ? 'Kvitto.pdf bifogat'
+            : 'Svarat · ' + btn.textContent;
+          count.textContent = document.querySelector('.task .result[hidden]')
+            ? '1 uppgift kvar'
+            : 'Allt klart';
+        }),
+    );
+  });
+  document.getElementById('again')!.onclick = () => {
+    tasks.forEach((task) => {
+      task.querySelector<HTMLElement>('.tool-row')!.hidden = false;
+      task.querySelector<HTMLElement>('.result')!.hidden = true;
+    });
+    count.textContent = '2 uppgifter';
+  };
+</script>

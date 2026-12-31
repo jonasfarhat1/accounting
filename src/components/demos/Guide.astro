@@ -1,0 +1,114 @@
+---
+import Lab from '../Lab.astro';
+import { ArrowRight, Check, Route } from '@lucide/astro';
+const { integration = false } = Astro.props;
+const options = integration
+  ? [
+      [
+        'Fortnox',
+        'Bokför direkt i Fortnox',
+        'Köp en integrationslicens för kunden.',
+        'Godkänn kopplingen i Fortnox.',
+        'Be AI:n gå igenom månadens underlag.',
+      ],
+      [
+        'Visma, Bokio eller Hogia',
+        'Läs in via SIE',
+        'Exportera årets verifikationer som SIE-fil.',
+        'Spara originalunderlagen separat.',
+        'Läs in filen i Dooers bokföringsprogram för aktiebolag.',
+      ],
+      [
+        'Bank',
+        'Hämta transaktioner',
+        'Kontrollera att banken stöds av Open Payments.',
+        'Låt firmatecknaren godkänna kopplingen.',
+        'Stäm av bokföringen mot kontotransaktionerna.',
+      ],
+      [
+        'Webbutik eller betaltjänst',
+        'Använd försäljningsunderlag',
+        'Hämta rapporten för försäljning, utbetalningar och avgifter.',
+        'Ladda upp underlaget.',
+        'Granska AI:ns förslag mot rapporten.',
+      ],
+    ]
+  : [
+      [
+        'Vi behåller Fortnox',
+        'Ingen flytt behövs',
+        'Behåll historiken och underlagen i Fortnox.',
+        'Skaffa en integrationslicens för kunden.',
+        'Koppla Fortnox och välj en månad att börja med.',
+      ],
+      [
+        'Vi byter mitt i året',
+        'Importera årets verifikationer',
+        'Exportera en SIE-fil från ert gamla program.',
+        'Spara kvitton och fakturor separat.',
+        'Läs in filen i Dooer och kontrollera saldona.',
+      ],
+      [
+        'Vi byter vid nytt räkenskapsår',
+        'Börja med rätt saldon',
+        'Stäm av föregående år i det gamla programmet.',
+        'Spara underlagen och ta fram utgående balanser.',
+        'Ange dem som ingående balanser för det nya året.',
+      ],
+    ];
+---
+
+<Lab
+  label="Interaktiv guide"
+  title={integration ? 'Så kopplar ni ihop det.' : 'Vilken väg passar er?'}
+  copy={
+    integration
+      ? 'Välj ett system och se vad ni behöver göra före den första avstämningen.'
+      : 'Välj när ni vill börja och se vilka uppgifter ni behöver ha till hands.'
+  }
+  note={
+    integration
+      ? 'Guiden visar vanliga kopplingar. Inga konton ansluts.'
+      : 'Import till Dooers bokföringsprogram gäller aktiebolag som sköter sin egen bokföring.'
+  }
+>
+  <a slot="controls" href={integration ? '/kontakt/?amne=system' : '/integrationer/'} class="textlink">
+    {integration ? 'Fråga om ett annat system' : 'Se alla integrationer'} <ArrowRight size={17} />
+  </a>
+  <div class="panel-head">
+    <Route />
+    {integration ? 'Välj system' : 'Välj utgångsläge'}
+  </div>
+  <select id="guide" aria-label={integration ? 'Välj system' : 'Välj utgångsläge'}>
+    {options.map(([name]) => (
+      <option>{name}</option>
+    ))}
+  </select>
+  <div aria-live="polite">
+    {options.map(([, title, ...steps], i) => (
+      <div class="roadmap" hidden={i !== 0}>
+        <h3>{title}</h3>
+        {steps.map((step) => (
+          <label class="choice">
+            <input type="checkbox" />
+            <span>{step}</span>
+          </label>
+        ))}
+        <div class="result" hidden>
+          <Check size={18} /> Alla steg markerade
+        </div>
+      </div>
+    ))}
+  </div>
+</Lab>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#guide')!;
+  const lists = document.querySelectorAll<HTMLElement>('.roadmap');
+  select.onchange = () => lists.forEach((list, i) => (list.hidden = i !== select.selectedIndex));
+  lists.forEach(
+    (list) =>
+      (list.onchange = () =>
+        (list.querySelector<HTMLElement>('.result')!.hidden =
+          !!list.querySelector('input:not(:checked)'))),
+  );
+</script>
