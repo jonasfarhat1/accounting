@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Play } from '@lucide/astro';
-import { login, signup, products, agencies, terms, groups } from '../data/site';
+import { login, signup, products, agencies, groups } from '../data/site';
 import '../styles/site.css';
 import '../styles/extended.css';
 const { title, description } = Astro.props;
@@ -67,8 +67,7 @@ const { title, description } = Astro.props;
     </div>
     <main id="main">
       <slot />
-    </main>
-    <footer>
+
       <div class="closing">
         <svg viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true">
           {Array.from({ length: 54 }, (_, i) => (
@@ -83,14 +82,9 @@ const { title, description } = Astro.props;
           Kom igång gratis <ArrowRight size={18} />
         </a>
       </div>
-      <div class="foot wrap">
-        <div>
-          <a href="/">
-            <img src="/assets/dooer.svg" width="114" height="31" alt="Dooer" />
-          </a>
-          <p>AI för redovisningsbyråer</p>
-          <a href="mailto:hej@dooer.com">hej@dooer.com</a>
-        </div>
+    </main>
+    <footer id="sidfot">
+      <div class="foot">
         {groups.map(([name, links]) => (
           <div>
             <h3>{name}</h3>
@@ -100,15 +94,30 @@ const { title, description } = Astro.props;
           </div>
         ))}
       </div>
-      <div class="fine wrap">
-        <span>© {new Date().getFullYear()} Dooer AB</span>
-        {terms.map(([label, path]) => (
-          <a href={'https://www.dooer.com/' + path}>{label}</a>
-        ))}
-        <a href="https://www.dooer.com/se/en" lang="en">
-          English ↗
-        </a>
+      <div class="fine">
+        <div class="files">
+          {['security.txt', 'humans.txt', 'lawyers.txt', 'llms.txt', 'robots.txt', 'sitemap.xml'].map(
+            (file) => (
+              <a href={'https://www.dooer.com/filer#' + file}>{file}</a>
+            ),
+          )}
+        </div>
+        <div>
+          © {new Date().getFullYear()} Dooer AB · <a href="/om/">559435-6940</a> · Säte Västerås
+        </div>
+        <div class="locales">
+          Sverige <strong>Svenska</strong>{' '}
+          <a href="https://www.dooer.com/se/en" lang="en">
+            English
+          </a>{' '}
+          <a href="https://www.dooer.com/us" lang="en">
+            USA
+          </a>
+        </div>
       </div>
+      <a class="wordmark" href="/" aria-label="Dooer startsida">
+        <img src="/assets/dooer-footer.svg" alt="" width="114" height="31" />
+      </a>
     </footer>
     <dialog aria-label="Se Dooer AI i arbete">
       <div class="movie-top">

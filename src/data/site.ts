@@ -13,32 +13,43 @@ export const agencies = [
   ['Vanliga frågor', '/#fragor'],
 ];
 export const groups = [
-  ['Produkter', [...products, ['Integrationer', '/integrationer/']]],
-  ['För byråer', [...agencies, ['Priser', '/priser/']]],
+  ['Produkter', [products[0], ['Integrationer', '/integrationer/'], agencies[1]]],
+  ['För byråer', [agencies[0], products[3], products[1], products[2], agencies[3]]],
   [
     'Resurser',
     [
-      ['Kontakt', '/kontakt/'],
+      ['Priser och paket', '/priser/'],
       ['Kunskapsbas', 'https://www.dooer.com/kunskapsbas'],
       ['Blogg', 'https://www.dooer.com/blogg'],
-      ['Logga in', login],
-      ['Skapa konto', signup],
     ],
   ],
   [
-    'Gratisprogram',
+    'Dooer',
     [
-      ['Bokföring', 'https://www.dooer.com/bokforing'],
-      ['Fakturering', 'https://www.dooer.com/fakturering'],
-      ['Lön', 'https://www.dooer.com/lon'],
+      ['Om oss', '/om/'],
+      ['Kontakt', '/kontakt/'],
+      ['Skapa konto', signup],
+      ['Dooer AI, inloggning', login],
+      ['hej@dooer.com', 'mailto:hej@dooer.com'],
+    ],
+  ],
+  [
+    'Juridiskt',
+    [
+      ['Integritetspolicy', 'https://www.dooer.com/integritet'],
+      ['Villkor', 'https://www.dooer.com/villkor'],
+      ['Villkor för byråer', 'https://www.dooer.com/villkor-byraer'],
+      ['Cookies', 'https://www.dooer.com/cookies'],
+      ['Dataskydd', 'https://www.dooer.com/dataskydd'],
+      ['Integrationspolicy', 'https://www.dooer.com/integrationspolicy'],
+    ],
+  ],
+  [
+    'Dooer gratisprogram',
+    [
+      ['Gratis bokföringsprogram', 'https://www.dooer.com/bokforing'],
+      ['Gratis faktureringstjänst', 'https://www.dooer.com/fakturering'],
+      ['Lönehanteringsverktyg', 'https://www.dooer.com/lon'],
     ],
   ],
 ] as const;
-export const terms = [
-  ['Integritet', 'integritet'],
-  ['Villkor', 'villkor'],
-  ['Byråvillkor', 'villkor-byraer'],
-  ['Cookies', 'cookies'],
-  ['Dataskydd', 'dataskydd'],
-  ['Integrationspolicy', 'integrationspolicy'],
-];

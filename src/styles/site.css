@@ -124,7 +124,6 @@ nav,
 .drop summary,
 .eyebrow,
 .textlink,
-.fine,
 .toggle,
 .movie-top,
 .movie-top span,
@@ -471,9 +470,6 @@ nav {
 .faq p {
   padding: 0 38px 28px 0;
 }
-footer {
-  padding: 0 0 32px;
-}
 .closing {
   position: relative;
   isolation: isolate;
@@ -504,46 +500,6 @@ footer {
   margin: 16px auto 30px;
   color: #434925;
   font-size: 18px;
-}
-.foot {
-  padding: 88px 0;
-  display: grid;
-  grid-template-columns: 1.7fr repeat(4, 1fr);
-  gap: 22px;
-}
-.foot h3 {
-  font-size: 17px;
-  margin-bottom: 25px;
-  letter-spacing: -0.02em;
-}
-.foot a,
-.foot p,
-.fine {
-  font-size: 15px;
-  color: var(--muted);
-}
-.foot a {
-  display: block;
-  margin: 12px 0;
-  width: fit-content;
-}
-.foot img {
-  margin-bottom: 22px;
-}
-.foot a:hover,
-.fine a:hover {
-  color: black;
-  text-decoration: underline;
-}
-.fine {
-  border-top: 1px solid var(--edge);
-  padding-top: 26px;
-  font-size: 13px;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-.fine span {
-  margin-right: auto;
 }
 dialog {
   border: none;
@@ -602,12 +558,6 @@ video {
   .stage-demo {
     padding: 5%;
   }
-  .foot {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .foot > div:first-child {
-    grid-column: 1/-1;
-  }
 }
 @media (max-width: 930px) {
   :root {
@@ -664,12 +614,6 @@ video {
   }
   .partners div {
     gap: 14px;
-  }
-  .fine {
-    gap: 14px;
-  }
-  .fine span {
-    width: 100%;
   }
   .pitch p {
     max-width: 21em;
@@ -754,14 +698,6 @@ video {
   }
   .partners span {
     font-size: 13px;
-  }
-  .foot {
-    grid-template-columns: 1fr 1fr;
-    padding: 48px 0;
-    gap: 28px 16px;
-  }
-  .foot h3 {
-    margin-bottom: 20px;
   }
   .closing {
     padding: 65px 20px;
@@ -1024,5 +960,112 @@ video {
   }
   .systems span {
     font-size: 14px;
+  }
+}
+
+footer {
+  margin-top: clamp(44px, 6vw, 104px);
+  background: #050506;
+  color: #b9bdc3;
+  font-size: clamp(14px, 1.12vw, 18px);
+  overflow-wrap: anywhere;
+}
+.foot,
+.fine {
+  width: 91.4%;
+  margin: auto;
+  max-width: 1620px;
+}
+.foot {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 36px 2%;
+  padding: clamp(46px, 6vw, 100px) 0;
+}
+.foot h3,
+.files {
+  font:
+    500 0.8em/1.5 Mono,
+    monospace;
+  color: #94979f;
+  letter-spacing: 0.045em;
+}
+.foot h3 {
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.foot a {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+}
+footer a:hover {
+  color: var(--neon);
+}
+.fine {
+  border-top: 1px solid #252528;
+  color: #9598a0;
+  display: grid;
+  gap: 14px;
+  padding-top: 24px;
+}
+.files,
+.locales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 1.65em;
+}
+.files {
+  font-size: 0.85em;
+  letter-spacing: 0;
+}
+.fine > div:nth-child(2) a {
+  text-decoration: underline;
+}
+.locales {
+  gap: 9px;
+  color: #b9bdc3;
+}
+.locales strong {
+  color: #f4f5f6;
+  font-weight: 550;
+}
+.locales a:last-child {
+  margin-left: 15px;
+}
+.wordmark {
+  display: block;
+  width: 95.6%;
+  margin: clamp(46px, 5vw, 110px) auto 0;
+  aspect-ratio: 114/28.5;
+  overflow: hidden;
+}
+.wordmark img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 1180px) {
+  .foot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 8%;
+    padding-bottom: 30px;
+  }
+  footer {
+    font-size: clamp(13px, 3.54vw, 16px);
+  }
+  .fine {
+    gap: 12px;
+    padding-top: 18px;
+  }
+  .foot h3 {
+    margin-bottom: 6px;
+  }
+  .foot a {
+    padding: 4px 0;
   }
 }
