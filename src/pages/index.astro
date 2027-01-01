@@ -1,4 +1,7 @@
 ---
+import Guide from '../components/Guide.astro';
+import Example from '../components/Example.astro';
+import { guides } from '../data/guides';
 import Explore from '../components/Explore.astro';
 import Page from '../layouts/Page.astro';
 import Hands from '../components/Hands.astro';
@@ -52,7 +55,13 @@ const steps = [
     '38 000 kr',
   ],
 ];
-const faq = [pages.om.faq[0], ...pages.byt.faq, pages.priser.faq[0], pages.kontakt.faq[0]];
+const faq = [
+  pages.om.faq[0],
+  ...pages.byt.faq,
+  pages.priser.faq[0],
+  pages.kontakt.faq[0],
+  ...guides.home.more,
+];
 ---
 
 <Page
@@ -142,7 +151,9 @@ const faq = [pages.om.faq[0], ...pages.byt.faq, pages.priser.faq[0], pages.konta
     </div>
   </section>
   <Explore items={['bokforing', 'lon', 'bokslut']} title="Våra tjänster" />
-  <Explore items={['skatt', 'radgivning', 'byt']} title="Skatt och rådgivning" />
+  <Example slug="home" />
+  <Explore items={['skatt', 'radgivning', 'byt']} title="Skatt, rådgivning och byråbyte" />
+  <Guide slug="home" />
   <section class="section wrap faq" id="fragor">
     <div>
       <h2>Vanliga frågor</h2>

@@ -1,6 +1,7 @@
 ---
 import { Plus, ArrowRight } from '@lucide/astro';
 import { pages } from '../data/pages';
+import { guides } from '../data/guides';
 const { slug } = Astro.props;
 const contact = slug === 'kontakt';
 ---
@@ -13,7 +14,7 @@ const contact = slug === 'kontakt';
     </a>
   </div>
   <div>
-    {pages[slug].faq.map(([q, a]) => (
+    {[...pages[slug].faq, ...guides[slug].more].map(([q, a]) => (
       <details>
         <summary>
           {q}

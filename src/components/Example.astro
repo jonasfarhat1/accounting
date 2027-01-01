@@ -1,0 +1,226 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { guides } from '../data/guides';
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const { example, context, options } = guides[slug];
+---
+
+<section class="example" id="exempel">
+  <div class="wrap layout">
+    <div>
+      <div class="eyebrow">
+        <i></i> I praktiken
+      </div>
+      <h2>{example}</h2>
+      <p>{context}</p>
+      <div class="options" role="group" aria-label="Välj exempel">
+        {options.map(([label], i) => (
+          <button type="button" aria-pressed={i === 0} aria-controls="case-study">
+            {label}
+            <ArrowRight size={17} />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="stack" id="case-study" aria-live="polite">
+      {options.map(([, heading, description], i) => (
+        <article inert={i !== 0}>
+          <div class="folio">
+            <span>
+              Exempel 0{i + 1} / 0{options.length}
+            </span>
+            <span class="stamp" aria-hidden="true"></span>
+          </div>
+          <h3>{heading}</h3>
+          <p>{description}</p>
+          {slug === 'kontakt' && (
+            <button class="textlink" data-draft={['byt', 'bokslut', 'priser'][i]}>
+              Använd texten i mejlet <ArrowUpRight size={16} />
+            </button>
+          )}
+          {slug === 'priser' && (
+            <button class="textlink" data-amount={[720000, 1200000, 2400000][i]}>
+              Testa beloppet <ArrowUpRight size={16} />
+            </button>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.example').forEach((section) => {
+    const buttons = section.querySelectorAll('.options button');
+    const cards = section.querySelectorAll<HTMLElement>('article');
+    buttons.forEach((button, index) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+        cards.forEach((item, i) => (item.inert = i !== index));
+      }),
+    );
+  });
+</script>
+<style>
+  .example {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 86% 100%, #394127 0%, transparent 55%), #141511;
+    color: white;
+    padding: clamp(72px, 8vw, 140px) 0;
+    scroll-margin-top: var(--head);
+  }
+  .example:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#d9ff3a59 1.3px, transparent 1.6px) center/10px 10px;
+    mask-image: radial-gradient(ellipse 52% 85% at 92% 70%, black, transparent);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 11%;
+  }
+  .eyebrow {
+    color: var(--neon);
+  }
+  h2 {
+    margin: 26px 0 20px;
+    font-size: clamp(36px, 4vw, 66px);
+    overflow-wrap: anywhere;
+  }
+  h2 + p {
+    color: #d1d2c9;
+    max-width: 43ch;
+  }
+  p {
+    font-size: clamp(17px, 1.35vw, 21px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 30px;
+  }
+  .options button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 18px;
+    font-size: 16px;
+    line-height: 1.26;
+    border: 1px solid #ffffff50;
+    border-radius: 32px;
+  }
+  button:hover {
+    border-color: var(--neon);
+  }
+  button[aria-pressed='true'] {
+    background: var(--neon);
+    color: var(--ink);
+    border-color: transparent;
+  }
+  .options button[aria-pressed='false'] svg {
+    display: none;
+  }
+  .stack {
+    display: grid;
+    position: relative;
+    margin: 18px 4%;
+    isolation: isolate;
+    min-width: 0;
+  }
+  .stack:before,
+  .stack:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #c6c8bc;
+    border-radius: 20px;
+    transform: rotate(6deg);
+    z-index: -2;
+  }
+  .stack:after {
+    background: #e8eada;
+    transform: rotate(3deg);
+    z-index: -1;
+  }
+  article {
+    grid-area: 1/1;
+    border-radius: 20px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(24px, 3.3vw, 60px);
+    min-width: 0;
+    box-shadow: 0 6px 26px #16190922;
+  }
+  article[inert] {
+    visibility: hidden;
+  }
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 12px Mono;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed #b3b5aa;
+  }
+  .stamp {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: radial-gradient(#111 1.6px, transparent 1.8px) center/5px 5px;
+  }
+  h3 {
+    margin: 34px 0 16px;
+    font-size: clamp(30px, 2.8vw, 46px);
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+  }
+  .textlink {
+    margin-top: 24px;
+  }
+  @media (max-width: 850px) {
+    .layout {
+      grid-template-columns: 100%;
+      gap: 38px;
+    }
+    .stack {
+      max-width: 520px;
+      width: 94%;
+      margin: 12px auto;
+    }
+    .options button {
+      padding: 10px 14px;
+      font-size: 15px;
+    }
+    .example:before {
+      mask-image: linear-gradient(transparent 25%, black);
+    }
+    .options button svg {
+      display: none;
+    }
+    h3 {
+      font-size: 28px;
+      margin-top: 22px;
+    }
+    .folio {
+      padding-bottom: 16px;
+    }
+    .stamp {
+      width: 30px;
+      height: 30px;
+    }
+  }
+</style>

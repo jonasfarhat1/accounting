@@ -206,6 +206,13 @@ import { ArrowRight, ArrowLeft, Download } from '@lucide/astro';
         '?subject=Beställningsförfrågan&body=' +
         encodeURIComponent(refresh());
   };
+  document.querySelectorAll<HTMLButtonElement>('[data-amount]').forEach((button) => {
+    button.addEventListener('click', () => {
+      get('amount').value = button.dataset.amount!;
+      get('scale').value = get('amount').value;
+      move(0);
+    });
+  });
   show(0);
 </script>
 <style>

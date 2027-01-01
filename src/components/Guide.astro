@@ -1,0 +1,116 @@
+---
+import { ArrowDown, ArrowRight } from '@lucide/astro';
+import { guides } from '../data/guides';
+import { pages } from '../data/pages';
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const { title, lead, sections, related } = guides[slug];
+---
+
+<section class="wrap guide section" id="guide">
+  <div class="opening">
+    <div class="eyebrow">
+      <i></i>
+      {slug === 'home' ? 'För företagare' : pages[slug].name}
+    </div>
+    <h2>{title}</h2>
+    <p>{lead}</p>
+    {slug !== 'home' && (
+      <a href="#exempel" class="textlink">
+        Se exempel <ArrowDown size={18} />
+      </a>
+    )}
+  </div>
+  <div>
+    {sections.map(([heading, text], i) => (
+      <article>
+        <span>0{i + 1}</span>
+        <div>
+          <h3>{heading}</h3>
+          <p>{text}</p>
+          {slug === 'home' && (
+            <a class="textlink" href={'/' + related[i] + '/'}>
+              {pages[related[i]].name}
+              <ArrowRight size={17} />
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .guide {
+    scroll-margin-top: var(--head);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 9%;
+    align-items: start;
+    border-top: 1px solid var(--edge);
+  }
+  .opening {
+    position: sticky;
+    top: calc(var(--head) + 32px);
+  }
+  h2 {
+    margin: 24px 0;
+    font-size: clamp(36px, 3.8vw, 64px);
+    overflow-wrap: anywhere;
+  }
+  p {
+    font-size: clamp(17px, 1.3vw, 20px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .opening p {
+    max-width: 38ch;
+  }
+  .textlink {
+    margin-top: 24px;
+  }
+  article {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(14px, 2.4vw, 36px);
+  }
+  article + article {
+    border-top: 1px solid var(--edge);
+    margin-top: 36px;
+    padding-top: 36px;
+  }
+  article span {
+    font: 14px Mono;
+    letter-spacing: 0;
+    border-bottom: 3px solid var(--neon);
+    padding-bottom: 4px;
+  }
+  h3 {
+    font-size: clamp(24px, 2.05vw, 34px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+  }
+  @media (max-width: 850px) {
+    .guide {
+      scroll-margin-top: var(--head);
+      grid-template-columns: 100%;
+      gap: 44px;
+    }
+    .opening {
+      position: static;
+    }
+    .opening p {
+      max-width: 56ch;
+    }
+    article + article {
+      margin-top: 24px;
+      padding-top: 24px;
+    }
+  }
+  @media (max-height: 650px) {
+    .opening {
+      position: static;
+    }
+  }
+</style>

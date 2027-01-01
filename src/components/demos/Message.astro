@@ -6,7 +6,7 @@ import { Send, Copy } from '@lucide/astro';
 
 <Lab
   label="Kontaktutkast"
-  title="Vad vill ni prata om?"
+  title="Vad vill du prata om?"
   copy="Välj ett ämne och fyll i det som är relevant. Kopiera sedan texten till ett mejl."
   note="Skriv inga kundnamn, personnummer eller lösenord. Inget skickas från den här sidan."
 >
@@ -78,6 +78,19 @@ import { Send, Copy } from '@lucide/astro';
     message.value = messages[topic.selectedIndex];
     update();
   }
+  const templates = messages.slice();
+  document.querySelectorAll<HTMLButtonElement>('[data-draft]').forEach((button) => {
+    button.addEventListener('click', () => {
+      topic.value = button.dataset.draft!;
+      const index = topic.selectedIndex;
+      const example = button.closest('article')!.querySelector('p')!.textContent!;
+      if (messages[index] === templates[index]) messages[index] = 'Hej Account!\n\n' + example;
+      else if (!messages[index].includes(example)) messages[index] += '\n\n' + example;
+      change();
+      message.focus({ preventScroll: true });
+      message.scrollIntoView({ block: 'center' });
+    });
+  });
   topic.onchange = change;
   message.oninput = () => {
     messages[topic.selectedIndex] = message.value;

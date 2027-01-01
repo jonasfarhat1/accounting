@@ -1,4 +1,7 @@
 ---
+import Guide from '../components/Guide.astro';
+import Example from '../components/Example.astro';
+import { guides } from '../data/guides';
 import Prices from '../components/Prices.astro';
 import Page from '../layouts/Page.astro';
 import Intro from '../components/Intro.astro';
@@ -25,7 +28,11 @@ const contact = slug === 'kontakt';
       intro={intro}
       slug={slug}
       action={contact ? 'Förbered mejl' : 'Se checklistan'}
-    />
+    >
+      <a class="button line" href="#guide">
+        Läs guiden
+      </a>
+    </Intro>
   )}
   {contact ? (
     <Message />
@@ -51,10 +58,9 @@ const contact = slug === 'kontakt';
       </Lab>
     )
   )}
-  <Explore
-    items={['bokforing', 'lon', 'bokslut', 'radgivning'].filter((key) => key !== slug).slice(0, 3)}
-    title="Fler tjänster"
-  />
+  <Guide slug={slug} />
+  <Example slug={slug} />
+  <Explore items={guides[slug].related} title="Läs vidare" />
   <Questions slug={slug} />
 </Page>
 <style>
